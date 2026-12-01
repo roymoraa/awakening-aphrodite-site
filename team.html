@@ -1,473 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team | Awakening Aphrodite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #fafafa;
-            --bg-alt: #eeeeee;
-            --bg-dark: #333333;
-            --text-dark: #1a1a1a;
-            --text-muted: #666666;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --border-color: #eaeaea;
-            --plum: #6B4C57;
-            --rose-gold: #D4A574;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
-        a { color: var(--text-dark); text-decoration: none; transition: opacity 0.3s ease; }
-        a:hover { opacity: 0.6; }
-
-        /* Navigation Header */
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 1rem 5%;
-            display: flex; flex-direction: row; align-items: center;
-            z-index: 100; background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .logo { 
-            margin-right: 2rem; 
-            flex-shrink: 0; 
-            display: flex;
-            align-items: center;
-        }
-
-        .logo a { transition: opacity 0.3s ease; display: inline-block; }
-        .logo img { max-height: 90px; width: auto; display: block; }
-        .nav-content { display: flex; flex-direction: column; justify-content: center; }
-
-        .brand-title {
-            font-family: var(--font-serif); font-size: 1.4rem; letter-spacing: 3px;
-            text-transform: uppercase; line-height: 1.3; margin-bottom: 1.3rem;
-            color: var(--text-dark); display: inline-block;
-        }
-
-        .nav-links { 
-            display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem; 
-            font-size: 0.85rem; letter-spacing: 1px; line-height: 1;
-        }
-
-        /* Hero Layout */
-        .hero {
-            min-height: 60vh; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 12rem 5% 4rem 5%;
-            background-color: var(--bg-alt);
-            border-bottom: 1px solid #ddd;
-        }
-
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 2px; margin-bottom: 1.5rem; }
-        .hero-subheadline { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 400; letter-spacing: 1px; color: var(--text-muted); max-width: 850px; line-height: 1.6; }
-
-        /* Full Width Wrapper for backgrounds */
-        .section-wrapper { width: 100%; padding: 6rem 5%; }
-        .section-wrapper.base-bg { background-color: var(--bg-base); }
-        .section-wrapper.alt-bg { background-color: var(--bg-alt); }
-        .section-wrapper.dark-bg { background-color: var(--bg-dark); color: #fff; }
-
-        .text-block { max-width: 950px; margin: 0 auto; text-align: center; }
-        .text-block h2 { font-size: 2.2rem; margin-bottom: 1.5rem; letter-spacing: 1px; }
-        .text-block p { font-size: 1.15rem; margin-bottom: 1.5rem; font-weight: 300; text-align: justify; text-align-last: center; }
-        
-        .dark-bg .text-block h2 { color: #fff; }
-        .dark-bg .text-block p { color: #ccc; }
-        
-        .section-tag { font-family: var(--font-sans); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; display: block; text-align: center; }
-        .dark-bg .section-tag { color: #aaa; }
-
-        /* Equal Level Team Grid Layout System */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-            max-width: 1100px;
-            margin: 4rem auto 0 auto;
-        }
-
-        .team-card {
-            background: #fff;
-            padding: 3rem 2rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            transition: transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
-        .team-card:hover { transform: translateY(-2px); }
-
-        .team-card h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-dark); border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; }
-        .team-card p { font-size: 1.05rem; font-weight: 300; line-height: 1.6; text-align: center; color: var(--text-dark); }
-
-        /* List Styling */
-        .list-container { text-align: left; max-width: 500px; margin: 2rem auto; }
-        .list-container ul { list-style: none; }
-        .list-container li { margin-bottom: 0.6rem; font-size: 1.1rem; position: relative; padding-left: 1.5rem; font-weight: 300; }
-        .list-container li::before { content: "•"; position: absolute; left: 0; color: var(--text-muted); }
-        .dark-bg .list-container li::before { color: #aaa; }
-
-        /* Testimonials Layout */
-        .testimonial-block {
-            max-width: 750px;
-            margin: 3rem auto;
-            text-align: center;
-        }
-        .testimonial-quote {
-            font-family: var(--font-serif);
-            font-size: 1.35rem;
-            font-style: italic;
-            line-height: 1.5;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-        .testimonial-author {
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-        }
-
-        .btn { display: inline-block; margin-top: 1.5rem; padding: 1.2rem 3.5rem; background: var(--text-dark); color: #fff !important; font-family: var(--font-sans); letter-spacing: 1px; transition: opacity 0.3s ease; text-transform: uppercase; font-size: 0.85rem; border: none; cursor: pointer; }
-        .btn:hover { opacity: 0.8; }
-        .dark-bg .btn { background: #fff; color: var(--text-dark) !important; }
-
-        footer { padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border-color); background-color: var(--bg-base); }
-        .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
-        .footer-nav a { font-size: 0.9rem; color: var(--text-dark); letter-spacing: 1px; }
-        footer p { font-size: 0.9rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem auto; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-in { animation: fadeIn 1.2s ease-out forwards; }
-		/* --- Desktop Reset / Defaults --- */
-		.menu-toggle {
-		    display: none; /* Hidden entirely on standard screens */
- 		   flex-direction: column;
- 		   justify-content: space-between;
- 		   width: 28px;
- 		   height: 20px;
- 		   background: transparent;
- 		   border: none;
- 		   cursor: pointer;
- 		   padding: 0;
- 		   z-index: 1001;
-		}
-
-		.hamburger-bar {
-  		  width: 100%;
-		    height: 2px;
- 		   background-color: #111111; /* Standard dark charcoal text match */
- 		   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-		}
-
-		/* --- Mobile Breakpoint Optimization --- */
-		@media (max-width: 768px) {
- 		   /* 1. Ensure the main navigation bar has a solid background and clear height */
- 		   nav.fade-in {
- 		       position: relative !important;
-  		      display: flex !important;
-  		      align-items: center !important;
-  		      justify-content: space-between !important;
-  		      padding: 15px 20px !important;
-   		     background-color: #ffffff !important;
-  		      height: 70px !important; /* Forces a standard clear boundary */
-   		     box-sizing: border-box !important;
-  		  }
-
- 		   /* 2. Position the toggle cleanly on the right inside that header space */
- 		   .menu-toggle {
- 		       display: flex !important;
- 		       position: static !important; /* Removes absolute positioning conflicts */
- 		       margin-left: auto !important;
-		    }
-
-		    /* 3. Re-align your logo inside the mobile bar */
- 		   .logo {
- 		       max-height: 45px !important;
- 		       display: flex !important;
- 		       align-items: center !important;
- 		   }
-    
- 		   .logo img {
- 		       height: 40px !important;
- 		       width: auto !important;
- 		   }
-
- 		   /* 4. Transform the menu drop-down overlay to sit perfectly below the 70px header */
- 		   .nav-content {
- 		       display: none; 
- 		       position: absolute !important;
- 		       top: 70px !important; 
- 		       left: 0 !important;
-		        width: 100% !important;
-        		background-color: #ffffff !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      /* Increased bottom padding from 30px to 50px for a cleaner frame */
-  		      padding: 20px 0 50px 0 !important; 
-   		     /* Deepened the shadow slightly to cleanly mask background text */
-  		      box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12) !important; 
-  		      z-index: 1000 !important;
-  		      box-sizing: border-box !important;
- 		   }
-
-		    /* When the mobile menu is open */
- 		   .nav-content.active {
- 		       display: flex !important;
- 		   }
-
- 		   /* Clean text title inside the menu dropdown */
-  		  .brand-title {
-  		      font-size: 1.3rem !important;
-   		     letter-spacing: 2px !important;
-  		      margin-bottom: 20px !important;
-   		     text-align: center !important;
-   		     width: 100% !important;
-  		  }
-
-  		  /* Clear vertical stack formatting for link items */
- 		   .nav-links {
-  		      display: flex !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      width: 100% !important;
-   		     gap: 18px !important;
-   		     margin: 0 !important;
-  		      padding: 0 !important;
- 		   }
-
-		    .nav-links a {
-  		      font-size: 1.1rem !important;
-  		      width: 100% !important;
-  		      text-align: center !important;
-   		     padding: 5px 0 !important;
-  		  }
-
- 		   /* 5. FIX: Ensure your page's Hero content section doesn't slide under the navbar */
- 		   header.hero {
- 		       margin-top: 20px !important; /* Adds a safety margin below the nav bar */
- 		       padding-top: 10px !important;
- 		   }
-		}
-    
-        /* Footer Social Icons */
-        .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
-        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); color: var(--text-muted); transition: all 0.3s ease; }
-        .footer-social a:hover { opacity: 1; border-color: var(--text-dark); color: var(--text-dark); }
-        .footer-social svg { width: 18px; height: 18px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our People | Awakening Aphrodite</title>
+  <meta name="description" content="Meet founder Dr. Allison Mulcahy and core collaborators Roy Mor and Jenn LiButti—uniting medicine, digital architecture, functional health, and embodied community care.">
+  <meta name="theme-color" content="#503544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/logo.png">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/logo.png" alt="Awakening Aphrodite emblem" width="96" height="96">
+    <span>Awakening Aphrodite<small>HEALING · BELONGING · ALIVENESS</small></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="about.html">Vision</a>
+      <a href="kauai.html">Kauaʻi pilot</a>
+      <a href="eros.html">Embodiment &amp; consent</a>
+      <a href="chakras.html">The chakras</a>
+      <a href="offerings.html">Care &amp; offerings</a>
+      <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita</a>
+      <a href="co-create.html">Co-create</a>
+      <a class="aa-nav-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div>
+    <p class="eyebrow">The people behind the vision</p>
+    <h1>Different gifts.<br>A shared <em>invitation.</em></h1>
+  </div>
+  <div>
+    <p>Awakening Aphrodite grows through collaboration between medicine, community care, creativity, and thoughtful systems.</p>
+  </div>
+</section>
 
-    <nav class="fade-in">
-        <div class="logo">
-            <a href="index.html"><img src="images/logo.png" alt="Awakening Aphrodite Logo"></a>
+<section class="practitioner-intro">
+  <figure>
+    <img src="images/allison.jpg" alt="Dr. Allison Mulcahy" width="800" height="1000">
+  </figure>
+  <div>
+    <p class="eyebrow">Founder · Physician · Vision steward</p>
+    <h2>Dr. Allison Mulcahy, MD</h2>
+    <p>Allison is a physician double board-certified in Emergency Medicine and Integrative Medicine, with more than 20 years of experience. She holds a degree in Chemical Engineering from Cornell.</p>
+    <p>Her work explores how medicine, nervous-system care, somatic experience, sexuality, consciousness, and community can inform a more whole-person approach to healing.</p>
+    <p>Awakening Aphrodite brings this inquiry into a wider vision for belonging and collective life.</p>
+  </div>
+</section>
+
+<section class="section blush-band">
+  <div class="text">
+    <p class="eyebrow">Core collaborators</p>
+    <h2>Building across disciplines.</h2>
+    <p>We operate as a collaborative circle of complementary disciplines, anchoring the medical foundations, whole-systems health perspective, and digital architecture of the movement.</p>
+  </div>
+  <div class="collaborators-grid">
+    <article class="collaborator-card">
+      <h3>Roy Mor</h3>
+      <p class="collaborator-role">Co-Creator · Digital Architecture &amp; Systems</p>
+      <p>Roy is a tech entrepreneur who pivoted into the health &amp; wellness space through a deeply personal healing journey. As a co-creator of Awakening Aphrodite, Roy channels this lived experience to help others, and to translate the vision into functional architecture and online experiences, building the digital infrastructure that brings the mission to life.</p>
+    </article>
+    <article class="collaborator-card">
+      <h3>Jenn LiButti</h3>
+      <p class="collaborator-role">Chinese &amp; Functional Medicine Practitioner · Health Coach</p>
+      <p>Jenn is a Chinese &amp; Functional Medicine Practitioner and Health Coach and the founder of <a href="https://phasesofhealth.com/" target="_blank" rel="noopener noreferrer">Phases of Health</a>. Through Awakening Aphrodite, Jenn brings a whole-systems approach to health — utilizing the Daoist Five Phases Framework to illuminate how to harmonize your systems, restore balance, and generate lasting vitality.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="text">
+    <p class="eyebrow">The path to Awakening Aphrodite</p>
+    <h2>Medicine, curiosity, and a wider vision.</h2>
+    <p>Allison’s medical work has included academic emergency medicine, trauma centers, rural hospitals, and humanitarian global health settings. In 2019, she founded Boost, an integrative and regenerative medicine practice focused on whole-system healing and nervous system restoration.</p>
+    <p>Her subsequent explorations in embodiment, emotional processing, somatic work, and consciousness helped shape the questions at the heart of Awakening Aphrodite: how can care address more of a person’s lived experience, and how can community support that care?</p>
+  </div>
+</section>
+
+<section class="section blush-band">
+  <div class="text">
+    <p class="eyebrow">Reflections</p>
+    <h2>From those who have worked with Allison.</h2>
+  </div>
+  <div class="testimonials-grid">
+    <figure class="testimonial-card">
+      <blockquote>“Through working with her, my whole body and my relationship to health and exercise completely transformed. I had physical trauma stored in my nervous system, and it required a very physical intervention to release it. The time I spent with Dr. Allison was truly magical.”</blockquote>
+      <figcaption>— Layla Martin</figcaption>
+    </figure>
+    <figure class="testimonial-card">
+      <blockquote>“Dr. Al is a witchy holistic medical doctor who combines the most cutting edge in the medical field with the ancient modalities, and I know I could trust her. Of all the retreats I’ve attended in my life so far, hers was the most special to me. I was touching magic and I felt I was coming home.”</blockquote>
+      <figcaption>— Sisi Liang</figcaption>
+    </figure>
+    <figure class="testimonial-card">
+      <blockquote>“She is an incredible doctor, human, healer. The thing that makes her so unique is the way she combines so many different things together in such a beautiful, holistic, empowering and healing way. My life truly has been enriched, improved, and I have experienced growth and healing.”</blockquote>
+      <figcaption>— Chris Orwig</figcaption>
+    </figure>
+    <figure class="testimonial-card">
+      <blockquote>“The sense of calm in my body was something I hadn’t experienced in a long time. Now my lake has all this water in it. And so when the big rocks of life come in, with all this depth, they hit the water and they just gently sink to the ground. I have so much more resiliency.”</blockquote>
+      <figcaption>— Elif</figcaption>
+    </figure>
+    <figure class="testimonial-card">
+      <blockquote>“Dr. Al’s the best. I’ve had a number of therapies with her too that stand out. The stellate ganglion block taught my body a new way of being and that was very exciting. So thanks Dr. Al!”</blockquote>
+      <figcaption>— Sam Cullinane</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="closing">
+  <p class="eyebrow">An invitation</p>
+  <h2>There is room for<br>what you bring.</h2>
+  <p>Help shape a future where care, creativity, and belonging are part of everyday life.</p>
+  <a class="button" href="co-create.html">Find your way in</a>
+  <a class="button light" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Support the work</a>
+</section>
+</main>
+<section class="aa-support" id="support">
+  <div class="aa-support-inner">
+    <div>
+      <h2>Help this vision<br>take root.</h2>
+      <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. Donations are made through our Omprakash project page.</p>
+      <p>Your support can help develop the community vision, access to care, and the proposed model for sponsored threshold stays.</p>
+      <a class="aa-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate through Omprakash</a>
+    </div>
+    <div>
+      <h2>Stay connected.</h2>
+      <p>Receive writings, community updates, and invitations as Awakening Aphrodite and the Kauaʻi vision unfold.</p>
+      <form class="aa-newsletter" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" data-newsletter="mailchimp" data-status-target="prefooter-newsletter-status">
+        <label for="aa-newsletter-email">Email address</label>
+        <div class="aa-newsletter-row">
+          <input id="aa-newsletter-email" name="EMAIL" type="email" autocomplete="email" required placeholder="Your email address">
+          <button type="submit">Join the newsletter</button>
         </div>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-   			<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-		</button>
-        <div class="nav-content">
-            <a href="index.html" class="brand-title">Awakening Aphrodite</a>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-                <a href="chakras.html">Chakras</a>
-                <a href="sanctuaries.html">Sanctuaries</a>
-                <a href="offerings.html">Offerings</a>
-                <a href="institute.html">Institute</a>
-                <a href="team.html">Team</a>
-                <a href="co-create.html">Co-Create</a>
-                <a href="technology.html">Tech & AI</a>
-                <a href="connect.html">Connect</a>
-            </div>
+        <div class="visually-hidden" aria-hidden="true">
+          <input type="text" name="b_bcb0db18fb72cebd04235598b_ee0f5e13e1" tabindex="-1" value="">
         </div>
-    </nav>
-
-    <header class="hero fade-in">
-        <h1>Our Team & Vision</h1>
-        <p class="hero-subheadline">Stewarding decentralized, non-hierarchical community healing frameworks.</p>
-    </header>
-
-    <div class="section-wrapper base-bg fade-in" style="padding-bottom: 2rem;">
-        <section class="text-block">
-            <span class="section-tag">The Circle</span>
-            <h2>Core Stewards</h2>
-            <p>We operate as a flat, decentralized circle of complementary filters, anchoring the strategy, medical foundations, and tech workflows of the movement.</p>
-            
-            <div class="team-grid">
-                <div class="team-card">
-                    <h3>Dr. Allison Mulcahy, MD</h3>
-                    <p>Physician, Integrative Medicine Practitioner, and Somatic & Consciousness Explorer. Drawing on over 15 years of double-certified emergency, functional, and regenerative medical expertise, Dr. Mulcahy explores how the nervous system bridges physiology, trauma healing, embodiment, sexuality, and consciousness.</p>
-                </div>
-
-                <div class="team-card">
-                    <h3>Roy Mor</h3>
-                    <p>Roy is a tech entrepreneur who pivoted into the health & wellness space through a deeply personal healing journey. As a co-creator of Awakening Aphrodite, Roy channels this lived experience to help others, and to translate the vision into functional architecture and online experiences, building the digital infrastructure that brings the mission to life.</p>
-                </div>
-
-                <div class="team-card">
-                    <h3>Jenn LiButti</h3>
-                    <p>Jenn is a Chinese & Functional Medicine Practitioner and Health Coach and the founder of <a href="https://phasesofhealth.com/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Phases of Health</a>. Through Awakening Aphrodite, Jenn brings a whole-systems approach to health — utilizing the Daoist Five Phases Framework to illuminate how to harmonize your systems, restore balance, and generate lasting vitality.</p>
-                </div>
-            </div>
-        </section>
+      </form>
+      <p class="aa-newsletter-note">Signup opens with our newsletter provider to complete your subscription.</p>
+      <p class="aa-newsletter-note" id="prefooter-newsletter-status" role="status" hidden><strong>Thank you!</strong> Please confirm your subscription in the Mailchimp tab.</p>
+      <div class="aa-links">
+        <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+        <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita · Allison’s clinical practice</a>
+      </div>
     </div>
-
-    <div class="section-wrapper base-bg" style="padding-top: 2rem;">
-        <section class="text-block">
-            <span class="section-tag">A Foundation in Medicine</span>
-            <h2>Medicine, Trauma Care & Human Resilience</h2>
-            <p>Dr. Allison Mulcahy is a double board-certified physician in Emergency Medicine and Integrative Medicine whose work spans emergency medicine, regenerative medicine, trauma physiology, somatic healing, and integrative health.</p>
-            <p>For more than 15 years, Allison worked in emergency departments ranging from major trauma centers to rural hospitals throughout the United States. Her work also included humanitarian and global health experiences in regions affected by disaster, conflict, and limited medical access.</p>
-            <p>These experiences profoundly shaped her understanding of suffering, resilience, the nervous system, and the deep complexity of being human.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Expanding the Model of Healing</span>
-            <h2>Beyond Symptom Management</h2>
-            <p>Over time, Allison became increasingly interested in the relationship between:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>trauma</li>
-                    <li>nervous system physiology</li>
-                    <li>emotional health</li>
-                    <li>embodiment</li>
-                    <li>sexuality</li>
-                    <li>longevity</li>
-                    <li>regenerative medicine</li>
-                    <li>consciousness</li>
-                </ul>
-            </div>
-            
-            <p>Her advanced training includes fellowships and education in:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>Integrative Medicine</li>
-                    <li>Functional Medicine</li>
-                    <li>Regenerative Medicine</li>
-                    <li>Precision Medicine</li>
-                    <li>Integrative Psychiatry</li>
-                </ul>
-            </div>
-            
-            <p>In 2019, she founded Boost, an integrative and regenerative medicine practice focused on whole-system healing and nervous system restoration. This clinical background forms the scientific foundation for Awakening Aphrodite.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Bridging Disciplinary Pathways</span>
-            <h2>Weaving Science & Somatics</h2>
-            <p>Allison's journey has also been shaped by deep training and exploration in somatic experiencing, trauma healing, breathwork, emotional processing, embodiment arts, and consciousness studies.</p>
-            <p>She has spent years exploring how modern medical science and traditional somatic lineages can inform, ground, and enrich one another.</p>
-            <p>Awakening Aphrodite is the expression of this integration—a vision to build an embodied, community-centered future of healing.</p>
-            <p>The movement explores how medicine, nervous system healing, emotional truth, embodiment, community, land stewardship, feminine intelligence, and consciousness exploration might work together to support both personal and collective transformation.</p>
-            <p>At the heart of the work is a simple wish, one that has guided Allison since childhood: To help reduce unnecessary suffering and create spaces where people can reconnect with themselves, one another, nature, and life more fully.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Reflections</span>
-            <h2>Reflections From Those Who Have Worked With Allison</h2>
-            
-            <div class="testimonial-block">
-                <p class="testimonial-quote">"Through working with her, my whole body and my relationship to health and exercise completely transformed. I had physical trauma stored in my nervous system, and it required a very physical intervention to release it. The time I spent with Dr. Allison was truly magical."</p>
-                <p class="testimonial-author">— LAYLA MARTIN</p>
-            </div>
-
-            <div class="testimonial-block">
-                <p class="testimonial-quote">"Dr. Al is a witchy holistic medical doctor who combines the most cutting edge in the medical field with the ancient modalities, and I know I could trust her. Of all the retreats I've attended in my life so far, hers was the most special to me. I was touching magic and I felt I was coming home."</p>
-                <p class="testimonial-author">— SISI LIANG</p>
-            </div>
-
-            <div class="testimonial-block">
-                <p class="testimonial-quote">"She is an incredible doctor, human, healer. The thing that makes her so unique is the way she combines so many different things together in such a beautiful, holistic, empowering and healing way. My life truly has been enriched, improved, and I have experienced growth and healing."</p>
-                <p class="testimonial-author">— CHRIS ORWIG</p>
-            </div>
-
-            <div class="testimonial-block">
-                <p class="testimonial-quote">"The sense of calm in my body was something I hadn't experienced in a long time. Now my lake has all this water in it. And so when the big rocks of life come in, with all this depth, they hit the water and they just gently sink to the ground. I have so much more resiliency."</p>
-                <p class="testimonial-author">— ELIF</p>
-            </div>
-
-            <div class="testimonial-block">
-                <p class="testimonial-quote">"Dr. Al's the best. I've had a number of therapies with her too that stand out. The stellate ganglion block taught my body a new way of being and that was very exciting. So thanks Dr. Al!"</p>
-                <p class="testimonial-author">— SAM CULLINANE</p>
-            </div>
-        </section>
-    </div>
-
-    <div class="section-wrapper dark-bg">
-        <section class="text-block" style="padding: 2rem 0;">
-            <span class="section-tag">Closing Reflection</span>
-            <p style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; margin-bottom: 2rem; max-width: 850px; margin: 0 auto;">
-                "Awakening Aphrodite is still emerging. Like all living systems, it continues to evolve through relationship, collaboration, healing, curiosity, embodiment, and the intelligence of the body itself."
-            </p>
-            <a href="co-create.html" class="btn">Ways to Co-Create</a>
-        </section>
-    </div>
-
-    <footer>
-                <div class="footer-social">
-            <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener" aria-label="Substack">
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-        </div>
-<div class="footer-nav">
-            <a href="about.html">About</a>
-            <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-            <a href="chakras.html">Chakras</a>
-            <a href="sanctuaries.html">Sanctuaries</a>
-            <a href="offerings.html">Offerings</a>
-            <a href="institute.html">Institute</a>
-            <a href="team.html">Team</a>
-            <a href="co-create.html">Co-Create</a>
-            <a href="technology.html">Tech & AI</a>
-            <a href="connect.html">Connect</a>
-        </div>
-        <p>Awakening Aphrodite. Exploring embodied healing, nervous system restoration, and community-centered transformation.</p>
-        <p>&copy; 2026 Awakening Aphrodite. All Rights Reserved.</p>
-    </footer>
-	<script>
-		  const menuBtn = document.querySelector('.menu-toggle');
-		  const navContentBox = document.querySelector('.nav-content');
-
-		  if (menuBtn && navContentBox) {
-		    menuBtn.addEventListener('click', () => {
- 		     // Toggle the slide-down navigation view active
- 		     navContentBox.classList.toggle('active');
- 		   });
- 		 }
-	</script>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+  </div>
+  <div class="footer-links">
+    <a href="kit.html">Equipment fund</a>
+    <a href="chakras.html">The chakras</a>
+    <a href="eros.html">Embodiment &amp; consent</a>
+    <a href="index.html">Home</a>
+    <a href="about.html">Our vision</a>
+    <a href="kauai.html">Kauaʻi pilot</a>
+    <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
+    <a href="sanctuaries.html">Sanctuaries</a>
+    <a href="offerings.html">Explore the work</a>
+    <a href="institute.html">Institute</a>
+    <a href="team.html">Our people</a>
+    <a href="co-create.html">Co-create</a>
+    <a href="technology.html">Technology &amp; AI</a>
+    <a href="connect.html">Connect</a>
+  </div>
+  <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. The Kauaʻi sanctuary and Institute are in development. Concept imagery depicts an imagined future.</p>
+  <p>© 2026 Awakening Aphrodite · <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a></p>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>

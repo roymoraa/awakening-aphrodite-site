@@ -1,618 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Collaborator Questionnaire | Awakening Aphrodite</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&family=Cormorant+Garamond:wght@300;400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* --- MASTER SITE VARIABLES & NAV/FOOTER STYLES --- */
-        :root {
-            --bg-base: #fafafa;
-            --bg-alt: #eeeeee;
-            --bg-dark: #333333;
-            --text-dark: #1a1a1a;
-            --text-muted: #666666;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --border-color: #eaeaea;
-
-            /* Brand Colors */
-            --rose-gold: #D4A574;
-            --plum: #6B4C57;
-            --sage: #A8C09A;
-            --terracotta: #C7846C;
-            --cream: #F7F5F3;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body { overflow-x: hidden; width: 100%; position: relative; }
-        
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Navigation: Perfectly Balanced Header matching index.html layout */
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 1rem 5%;
-            display: flex; flex-direction: row; align-items: center;
-            z-index: 100; background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .logo { 
-            margin-right: 2rem; 
-            flex-shrink: 0; 
-            display: flex;
-            align-items: center;
-        }
-
-        .logo a { transition: opacity 0.3s ease; display: inline-block; }
-        
-        .logo img { 
-            max-height: 90px; 
-            width: auto; 
-            display: block; 
-        }
-
-        .nav-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-         .brand-title {
-            font-family: var(--font-serif); 
-            font-size: 1.4rem; 
-            letter-spacing: 3px;
-            text-transform: uppercase; 
-            line-height: 1.3; 
-            margin-bottom: 1.3rem;
-            color: var(--text-dark); 
-            display: inline-block;
-            text-decoration: none; /* 🌟 Add this line to remove the underline */
-        }
-
-
-   .nav-links { 
-            display: flex; 
-            flex-direction: row; /* Forces them on a single horizontal line */
-            flex-wrap: wrap; 
-            justify-content: flex-start; 
-            gap: 1.5rem; 
-            font-size: 0.85rem; 
-            letter-spacing: 1px; 
-            line-height: 1;
-        }
-                .nav-links a { 
-            color: var(--text-dark); 
-            text-decoration: none; 
-            transition: opacity 0.3s ease; 
-        }
-               .nav-links a:hover { 
-            opacity: 0.6; 
-        }
-        /* --- HERO HEADER --- */
-        .hero {
-            position: relative; overflow: hidden;
-            background: linear-gradient(135deg, rgba(212, 165, 116, 0.12) 0%, rgba(193, 227, 214, 0.08) 50%, #F7F5F3 100%);
-            padding: 180px 20px 60px;
-            text-align: center;
-        }
-        .hero-content { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
-        .kicker { letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--rose-gold); font-size: 0.85rem; margin-bottom: 15px; }
-        h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.2; color: var(--plum); margin-bottom: 20px; font-weight: 400; }
-        .lead { font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.7; color: var(--plum); max-width: 750px; margin: 0 auto; }
-
-        /* --- FORM STYLES --- */
-        .form-section { max-width: 800px; margin: 0 auto; padding: 40px 20px 80px; }
-        .form-container {
-            background: #ffffff;
-            padding: 50px 40px;
-            border-radius: 16px;
-            border: 1px solid rgba(212, 165, 116, 0.2);
-            box-shadow: 0 8px 32px rgba(107, 76, 87, 0.05);
-        }
-        
-        .section-title {
-            font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 400;
-            color: var(--terracotta); border-bottom: 1px solid rgba(212, 165, 116, 0.2);
-            padding-bottom: 8px; margin: 35px 0 20px;
-        }
-        .section-title:first-of-type { margin-top: 0; }
-        
-        .form-group { margin-bottom: 25px; display: flex; flex-direction: column; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        
-        label {
-            font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600;
-            letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; color: var(--plum);
-        }
-        label span { color: var(--terracotta); margin-left: 3px; }
-        
-        input[type="text"], input[type="email"], select, textarea {
-            width: 100%; padding: 12px 16px;
-            border: 1px solid rgba(107, 76, 87, 0.2); border-radius: 6px;
-            background-color: var(--bg-base); color: var(--text-dark);
-            font-family: 'Lato', sans-serif; font-size: 1rem; transition: all 0.3s ease;
-        }
-        input:focus, select:focus, textarea:focus {
-            outline: none; border-color: var(--rose-gold); background-color: #fff;
-            box-shadow: 0 0 0 3px rgba(214, 165, 116, 0.15);
-        }
-        
-        .choice-group { display: flex; flex-direction: column; gap: 12px; margin-top: 5px; }
-        .choice-label {
-            display: flex; align-items: flex-start; gap: 10px;
-            font-family: 'Lato', sans-serif; text-transform: none; font-size: 1rem;
-            font-weight: 400; color: var(--text-dark); cursor: pointer;
-        }
-        .choice-label input { margin-top: 5px; cursor: pointer; }
-        
-        .nested-field { margin-top: 10px; padding-left: 24px; display: flex; flex-direction: column; }
-
-        .submit-btn {
-            display: inline-block; width: 100%; padding: 1.2rem; background: var(--plum);
-            color: #fff; font-family: var(--font-sans); letter-spacing: 2px; transition: opacity 0.3s ease;
-            text-transform: uppercase; font-size: 1rem; border: none; cursor: pointer;
-            border-radius: 6px; font-weight: 600; margin-top: 30px;
-        }
-        .submit-btn:hover { opacity: 0.9; }
-        
-        .form-notice {
-            font-size: 0.9rem; font-style: italic; color: var(--text-muted);
-            text-align: center; margin-top: 25px;
-        }
-
-        /* --- FOOTER STYLES --- */
-        footer { 
-            padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border-color); 
-            background-color: var(--bg-base); font-family: var(--font-sans); color: var(--text-dark);
-        }
-        .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
-        .footer-nav a { font-size: 0.9rem; color: var(--text-dark); letter-spacing: 1px; text-decoration: none; }
-        .footer-nav a:hover { opacity: 0.6; }
-        footer p { font-size: 0.9rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem auto; }
-
-        @media (max-width: 900px) {
-            .nav-links { 
-                display: none; 
-            }
-            .hero { padding: 140px 15px 40px; }
-            .form-row { grid-template-columns: 1fr; gap: 0; }
-            .form-container { padding: 30px 20px; }
-            .nav-links { display: none; }
-        }
-		/* --- Desktop Reset / Defaults --- */
-		.menu-toggle {
-		    display: none; /* Hidden entirely on standard screens */
- 		   flex-direction: column;
- 		   justify-content: space-between;
- 		   width: 28px;
- 		   height: 20px;
- 		   background: transparent;
- 		   border: none;
- 		   cursor: pointer;
- 		   padding: 0;
- 		   z-index: 1001;
-		}
-
-		.hamburger-bar {
-  		  width: 100%;
-		    height: 2px;
- 		   background-color: #111111; /* Standard dark charcoal text match */
- 		   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-		}
-
-		/* --- Mobile Breakpoint Optimization --- */
-		@media (max-width: 768px) {
- 		   /* 1. Ensure the main navigation bar has a solid background and clear height */
- 		   nav.fade-in {
- 		       position: relative !important;
-  		      display: flex !important;
-  		      align-items: center !important;
-  		      justify-content: space-between !important;
-  		      padding: 15px 20px !important;
-   		     background-color: #ffffff !important;
-  		      height: 70px !important; /* Forces a standard clear boundary */
-   		     box-sizing: border-box !important;
-  		  }
-
- 		   /* 2. Position the toggle cleanly on the right inside that header space */
- 		   .menu-toggle {
- 		       display: flex !important;
- 		       position: static !important; /* Removes absolute positioning conflicts */
- 		       margin-left: auto !important;
-		    }
-
-		    /* 3. Re-align your logo inside the mobile bar */
- 		   .logo {
- 		       max-height: 45px !important;
- 		       display: flex !important;
- 		       align-items: center !important;
- 		   }
-    
- 		   .logo img {
- 		       height: 40px !important;
- 		       width: auto !important;
- 		   }
-
- 		   /* 4. Transform the menu drop-down overlay to sit perfectly below the 70px header */
- 		   .nav-content {
- 		       display: none; 
- 		       position: absolute !important;
- 		       top: 70px !important; 
- 		       left: 0 !important;
-		        width: 100% !important;
-        		background-color: #ffffff !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      /* Increased bottom padding from 30px to 50px for a cleaner frame */
-  		      padding: 20px 0 50px 0 !important; 
-   		     /* Deepened the shadow slightly to cleanly mask background text */
-  		      box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12) !important; 
-  		      z-index: 1000 !important;
-  		      box-sizing: border-box !important;
- 		   }
-
-		    /* When the mobile menu is open */
- 		   .nav-content.active {
- 		       display: flex !important;
- 		   }
-
- 		   /* Clean text title inside the menu dropdown */
-  		  .brand-title {
-  		      font-size: 1.3rem !important;
-   		     letter-spacing: 2px !important;
-  		      margin-bottom: 20px !important;
-   		     text-align: center !important;
-   		     width: 100% !important;
-  		  }
-
-  		  /* Clear vertical stack formatting for link items */
- 		   .nav-links {
-  		      display: flex !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      width: 100% !important;
-   		     gap: 18px !important;
-   		     margin: 0 !important;
-  		      padding: 0 !important;
- 		   }
-
-		    .nav-links a {
-  		      font-size: 1.1rem !important;
-  		      width: 100% !important;
-  		      text-align: center !important;
-   		     padding: 5px 0 !important;
-  		  }
-
- 		   /* 5. FIX: Ensure your page's Hero content section doesn't slide under the navbar */
- 		   header.hero {
- 		       margin-top: 20px !important; /* Adds a safety margin below the nav bar */
- 		       padding-top: 10px !important;
- 		   }
-		}
-        
-    
-        /* Footer Social Icons */
-        .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
-        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); color: var(--text-muted); transition: all 0.3s ease; }
-        .footer-social a:hover { opacity: 1; border-color: var(--text-dark); color: var(--text-dark); }
-        .footer-social svg { width: 18px; height: 18px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collaborator Questionnaire | Awakening Aphrodite</title>
+  <meta name="description" content="Share your gifts, calling, availability, and collaboration pathways with the Awakening Aphrodite team to help co-create a grounded, regenerative community.">
+  <meta name="theme-color" content="#503544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/logo.png">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/logo.png" alt="Awakening Aphrodite emblem" width="96" height="96">
+    <span>Awakening Aphrodite<small>HEALING · BELONGING · ALIVENESS</small></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="about.html">Vision</a>
+      <a href="kauai.html">Kauaʻi pilot</a>
+      <a href="eros.html">Embodiment &amp; consent</a>
+      <a href="chakras.html">The chakras</a>
+      <a href="offerings.html">Care &amp; offerings</a>
+      <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita</a>
+      <a href="co-create.html">Co-create</a>
+      <a class="aa-nav-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div>
+    <p class="eyebrow">Co-Creation Portal</p>
+    <h1>Collaborator<br><em>Questionnaire.</em></h1>
+  </div>
+  <div>
+    <p>Awakening Aphrodite is a global movement reimagining healing through feminine intelligence, ritual, regenerative medicine, and AI-powered care. This form helps us understand your gifts, timing, and resonance so we can co-create together.</p>
+  </div>
+</section>
 
-    <nav class="fade-in">
-        <div class="logo">
-            <a href="index.html"><img src="images/logo.png" alt="Awakening Aphrodite Logo"></a>
-        </div>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-   			<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-		</button>
-        <div class="nav-content">
-            <a href="index.html" class="brand-title">Awakening Aphrodite</a>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-                <a href="chakras.html">Chakras</a>
-                <a href="sanctuaries.html">Sanctuaries</a>
-                <a href="offerings.html">Offerings</a>
-                <a href="institute.html">Institute</a>
-                <a href="Team.html">Team</a>
-                <a href="co-create.html">Co-Create</a>
-                <a href="technology.html">Tech & AI</a>
-                <a href="connect.html">Connect</a>
+<section class="section">
+  <div class="collab-form-wrap">
+    <form id="collaborate-form" class="collab-form" name="collaborate" method="POST" action="/success.html" data-netlify="true" netlify-honeypot="bot-field" data-status-target="collaborate-success">
+      <input type="hidden" name="form-name" value="collaborate">
+      <p class="visually-hidden" aria-hidden="true">
+        <label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <h2 class="form-section-title">Contact Information</h2>
+
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number (with country code)</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+      </div>
+
+      <div class="form-group">
+        <label for="location">Current Location (City, Country)</label>
+        <input type="text" id="location" name="location">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+
+      <h2 class="form-section-title">Alignment &amp; Calling</h2>
+
+      <div class="form-group">
+        <label for="gifts">Your Gifts — What unique skills, medicine, or resources do you bring? <span aria-hidden="true">*</span></label>
+        <textarea id="gifts" name="gifts" rows="4" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="calling">Your Calling — Why do you feel drawn to Awakening Aphrodite at this time? <span aria-hidden="true">*</span></label>
+        <textarea id="calling" name="calling" rows="4" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="where_world">Where in the World — Which regions, communities, or places would you love to help weave?</label>
+        <input type="text" id="where_world" name="where_world">
+      </div>
+
+      <h2 class="form-section-title">Commitment &amp; Timing</h2>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>Weekly/Monthly Commitment <span aria-hidden="true">*</span></legend>
+          <div class="choice-group">
+            <label class="choice-label"><input type="radio" name="commitment" value="1-3 hrs/week" required> 1–3 hrs/week</label>
+            <label class="choice-label"><input type="radio" name="commitment" value="4-8 hrs/week"> 4–8 hrs/week</label>
+            <label class="choice-label"><input type="radio" name="commitment" value="10+ hrs/week"> 10+ hrs/week</label>
+            <label class="choice-label"><input type="radio" name="commitment" value="Project-based only"> Project-based only</label>
+            <label class="choice-label"><input type="radio" name="commitment" value="Other" id="commitment_other_radio"> Other</label>
+            <div class="nested-field">
+              <input type="text" name="commitment_other_specify" placeholder='If "Other," please specify' aria-label="Specify other commitment">
             </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>Availability for Regular Meetings</legend>
+          <div class="choice-group">
+            <label class="choice-label"><input type="radio" name="meeting_availability" value="Yes, consistently"> Yes, consistently</label>
+            <label class="choice-label"><input type="radio" name="meeting_availability" value="Sometimes"> Sometimes</label>
+            <label class="choice-label"><input type="radio" name="meeting_availability" value="Not right now"> Not right now</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-group">
+        <label for="future_timing">Future Timing — If you can’t join now, when might you (e.g., Spring 2027)?</label>
+        <input type="text" id="future_timing" name="future_timing" placeholder="e.g., Spring 2027">
+      </div>
+
+      <h2 class="form-section-title">Collaboration Pathways</h2>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>How would you like to contribute? (Select all that apply)</legend>
+          <div class="choice-group">
+            <label class="choice-label"><input type="checkbox" name="contribution_pathway" value="Gift my time / energy in service"> Gift my time / energy in service</label>
+            <label class="choice-label"><input type="checkbox" name="contribution_pathway" value="Future paid role"> Future paid role</label>
+            <label class="choice-label"><input type="checkbox" name="contribution_pathway" value="Seed donor (financial gift)"> Seed donor (financial gift)</label>
+            <label class="choice-label"><input type="checkbox" name="contribution_pathway" value="Seed investor (reciprocity-based)"> Seed investor (reciprocity-based)</label>
+            <label class="choice-label"><input type="checkbox" name="contribution_pathway" value="Other"> Other</label>
+            <div class="nested-field">
+              <input type="text" name="contribution_other_specify" placeholder='If "Other," please specify' aria-label="Specify other contribution pathway">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>Preferred Communication</legend>
+          <div class="choice-group">
+            <label class="choice-label"><input type="checkbox" name="communication" value="Email"> Email</label>
+            <label class="choice-label"><input type="checkbox" name="communication" value="WhatsApp"> WhatsApp</label>
+            <label class="choice-label"><input type="checkbox" name="communication" value="Telegram"> Telegram</label>
+            <label class="choice-label"><input type="checkbox" name="communication" value="Signal"> Signal</label>
+            <label class="choice-label"><input type="checkbox" name="communication" value="Other"> Other</label>
+            <div class="nested-field">
+              <input type="text" name="communication_other_specify" placeholder='If "Other," please specify' aria-label="Specify other communication channel">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <h2 class="form-section-title">Astrological Insight (Optional)</h2>
+      <p class="form-note" style="margin-top:0;">Shared only if you feel called — completely optional.</p>
+
+      <div class="form-group">
+        <label for="birth_date">Birth Date (MM/DD/YYYY)</label>
+        <input type="text" id="birth_date" name="birth_date" placeholder="MM/DD/YYYY">
+      </div>
+
+      <div class="form-group">
+        <label for="birth_location">Birth Location (City, Country)</label>
+        <input type="text" id="birth_location" name="birth_location">
+      </div>
+
+      <div class="form-group">
+        <label for="birth_time">Birth Time (AM/PM + accuracy if known)</label>
+        <input type="text" id="birth_time" name="birth_time">
+      </div>
+
+      <h2 class="form-section-title">Team Dynamics</h2>
+
+      <div class="form-group">
+        <label for="strengths">Strengths — What comes most naturally to you in collaborative work?</label>
+        <textarea id="strengths" name="strengths" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="growth_edges">Growth Edges — Where are you still learning or asking for support?</label>
+        <textarea id="growth_edges" name="growth_edges" rows="3"></textarea>
+      </div>
+
+      <h2 class="form-section-title">Current Collaboration Needs</h2>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>Which areas feel most alive for you? (Select all that apply)</legend>
+          <div class="choice-group">
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Sacred branding & visual identity"> Sacred branding &amp; visual identity</label>
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Marketing & communications"> Marketing &amp; communications</label>
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Website design & tech infrastructure"> Website design &amp; tech infrastructure</label>
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Legal, operational & financial weaving"> Legal, operational &amp; financial weaving</label>
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Physicians, ceremonialists & energy workers"> Physicians, ceremonialists &amp; energy workers</label>
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Conscious masculine leadership & sacred protection"> Conscious masculine leadership &amp; sacred protection</label>
+            <label class="choice-label"><input type="checkbox" name="collaboration_needs" value="Other"> Other</label>
+            <div class="nested-field">
+              <input type="text" name="needs_other_specify" placeholder='If "Other," please specify' aria-label="Specify other collaboration area">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <h2 class="form-section-title">Final Reflection</h2>
+
+      <div class="form-group">
+        <label for="final_reflection">Is there anything else you’d like to share?</label>
+        <textarea id="final_reflection" name="final_reflection" rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="choice-label">
+          <input type="checkbox" name="consent" value="Granted" required>
+          <span>I consent to being contacted about collaboration. <span aria-hidden="true">*</span></span>
+        </label>
+        <p class="form-note"><strong>Note:</strong> Please avoid sharing protected health information in this form.</p>
+      </div>
+
+      <button class="button" type="submit">Submit Questionnaire</button>
+    </form>
+
+    <div id="collaborate-success" class="form-success" role="status" hidden>
+      <h3>Thank you for reaching out.</h3>
+      <p><strong>Success!</strong> We’ve received your collaborator questionnaire and appreciate your presence and care. Our team reviews submissions thoughtfully and will follow up as alignment unfolds.</p>
+    </div>
+  </div>
+</section>
+</main>
+<section class="aa-support" id="support">
+  <div class="aa-support-inner">
+    <div>
+      <h2>Help this vision<br>take root.</h2>
+      <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. Donations are made through our Omprakash project page.</p>
+      <p>Your support can help develop the community vision, access to care, and the proposed model for sponsored threshold stays.</p>
+      <a class="aa-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate through Omprakash</a>
+    </div>
+    <div>
+      <h2>Stay connected.</h2>
+      <p>Receive writings, community updates, and invitations as Awakening Aphrodite and the Kauaʻi vision unfold.</p>
+      <form class="aa-newsletter" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" data-newsletter="mailchimp" data-status-target="prefooter-newsletter-status">
+        <label for="aa-newsletter-email">Email address</label>
+        <div class="aa-newsletter-row">
+          <input id="aa-newsletter-email" name="EMAIL" type="email" autocomplete="email" required placeholder="Your email address">
+          <button type="submit">Join the newsletter</button>
         </div>
-    </nav>
-
-    <header class="hero">
-        <div class="hero-content">
-            <div class="kicker">Co-Creation Portal</div>
-            <h1>Collaborator Questionnaire</h1>
-            <p class="lead">Awakening Aphrodite is a global movement reimagining healing through feminine intelligence, ritual, regenerative medicine, and AI-powered care. We are cultivating non-capitalist, decentralized, accessible-to-all communities—online and in sanctuaries that embody remembrance, sacred reciprocity, and transformation. This form helps us understand your gifts, timing, and resonance so we can co-create a balanced, high-vibration field together.</p>
+        <div class="visually-hidden" aria-hidden="true">
+          <input type="text" name="b_bcb0db18fb72cebd04235598b_ee0f5e13e1" tabindex="-1" value="">
         </div>
-    </header>
-
-    <main class="form-section">
-        <div class="form-container">
-            
-<form id="collaborate-form" name="collaborate" method="POST" data-netlify="true">
-  <input type="hidden" name="form-name" value="collaborate" />
-
-                <h2 class="section-title">Contact Information</h2>
-                
-                <div class="form-group">
-                    <label for="full_name">Full Name</label>
-                    <input type="text" id="full_name" name="full_name">
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number (with country code)</label>
-                    <input type="text" id="phone" name="phone">
-                </div>
-
-                <div class="form-group">
-                    <label for="location">Current Location (City, Country)</label>
-                    <input type="text" id="location" name="location">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address <span>*</span></label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-
-                <h2 class="section-title">Alignment & Calling</h2>
-
-                <div class="form-group">
-                    <label for="gifts">Your Gifts - What unique skills, medicine, or resources do you bring? <span>*</span></label>
-                    <textarea id="gifts" name="gifts" rows="4" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="calling">Your Calling - Why do you feel drawn to Awakening Aphrodite at this time? <span>*</span></label>
-                    <textarea id="calling" name="calling" rows="4" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="where_world">Where in the World - Which regions, communities, or places would you love to help weave?</label>
-                    <input type="text" id="where_world" name="where_world">
-                </div>
-
-
-                <h2 class="section-title">Commitment & Timing</h2>
-
-                <div class="form-group">
-                    <label>Weekly/Monthly Commitment <span>*</span></label>
-                    <div class="choice-group">
-                        <label class="choice-label"><input type="radio" name="commitment" value="1-3 hrs/week" required> 1-3 hrs/week</label>
-                        <label class="choice-label"><input type="radio" name="commitment" value="4-8 hrs/week"> 4-8 hrs/week</label>
-                        <label class="choice-label"><input type="radio" name="commitment" value="10+ hrs/week"> 10+ hrs/week</label>
-                        <label class="choice-label"><input type="radio" name="commitment" value="Project-based only"> Project-based only</label>
-                        <label class="choice-label">
-                            <input type="radio" name="commitment" value="Other" id="commitment_other_radio"> Other
-                        </label>
-                        <div class="nested-field">
-                            <input type="text" name="commitment_other_specify" placeholder='If "Other," please specify'>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Availability for Regular Meetings</label>
-                    <div class="choice-group">
-                        <label class="choice-label"><input type="radio" name="meeting_availability" value="Yes, consistently"> Yes, consistently</label>
-                        <label class="choice-label"><input type="radio" name="meeting_availability" value="Sometimes"> Sometimes</label>
-                        <label class="choice-label"><input type="radio" name="meeting_availability" value="Not right now"> Not right now</label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="future_timing">Future Timing - If you can't join now, when might you (e.g., January 2026)?</label>
-                    <input type="text" id="future_timing" name="future_timing">
-                </div>
-
-
-                <h2 class="section-title">Collaboration Pathways</h2>
-
-                <div class="form-group">
-                    <label>How would you like to contribute? (Select all that apply)</label>
-                    <div class="choice-group">
-                        <label class="checkbox-label"><input type="checkbox" name="contribution_pathways" value="Gift my time / energy in service"> Gift my time / energy in service</label>
-                        <label class="checkbox-label"><input type="checkbox" name="contribution_pathways" value="Future paid role"> Future paid role</label>
-                        <label class="checkbox-label"><input type="checkbox" name="contribution_pathways" value="Seed donor (financial gift)"> Seed donor (financial gift)</label>
-                        <label class="checkbox-label"><input type="checkbox" name="contribution_pathways" value="Seed investor (reciprocity-based)"> Seed investor (reciprocity-based)</label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="contribution_pathways" value="Other"> Other
-                        </label>
-                        <div class="nested-field">
-                            <input type="text" name="contribution_pathways_other_specify" placeholder='If "Other," please specify'>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Preferred Communication</label>
-                    <div class="choice-group">
-                        <label class="checkbox-label"><input type="checkbox" name="preferred_communication" value="Email"> Email</label>
-                        <label class="checkbox-label"><input type="checkbox" name="preferred_communication" value="WhatsApp"> WhatsApp</label>
-                        <label class="checkbox-label"><input type="checkbox" name="preferred_communication" value="Telegram"> Telegram</label>
-                        <label class="checkbox-label"><input type="checkbox" name="preferred_communication" value="Signal"> Signal</label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="preferred_communication" value="Other"> Other
-                        </label>
-                        <div class="nested-field">
-                            <input type="text" name="preferred_communication_other_specify" placeholder='If "Other," please specify'>
-                        </div>
-                    </div>
-                </div>
-
-
-                <h2 class="section-title">Astrological Insight (Optional)</h2>
-
-                <div class="form-group">
-                    <label for="birth_date">Birth Date (MM/DD/YYYY)</label>
-                    <input type="text" id="birth_date" name="birth_date" placeholder="dd/mm/yy">
-                </div>
-
-                <div class="form-group">
-                    <label for="birth_location">Birth Location (City, Country)</label>
-                    <input type="text" id="birth_location" name="birth_location">
-                </div>
-
-                <div class="form-group">
-                    <label for="birth_time">Birth Time (AM/PM + accuracy if known)</label>
-                    <input type="text" id="birth_time" name="birth_time" placeholder="e.g., 4:32 PM (~5 min)">
-                </div>
-
-
-                <h2 class="section-title">Team Dynamics</h2>
-                <p style="font-size: 0.95rem; font-style: italic; margin-bottom: 15px; color: var(--plum);">(We are weaving a complementary, balanced team.)</p>
-
-                <div class="form-group">
-                    <label for="strengths">Strengths - Three of your greatest gifts in team/circle settings.</label>
-                    <textarea id="strengths" name="strengths" rows="3"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="growth_edges">Growth Edges - Three areas you're currently leaning into.</label>
-                    <textarea id="growth_edges" name="growth_edges" rows="3"></textarea>
-                </div>
-
-
-                <h2 class="section-title">Current Collaboration Needs</h2>
-
-                <div class="form-group">
-                    <div class="choice-group">
-                        <label class="checkbox-label"><input type="checkbox" name="collaboration_needs" value="Sacred branding & visual identity"> Sacred branding & visual identity</label>
-                        <label class="checkbox-label"><input type="checkbox" name="collaboration_needs" value="Marketing & communications"> Marketing & communications</label>
-                        <label class="checkbox-label"><input type="checkbox" name="collaboration_needs" value="Website design & tech infrastructure"> Website design & tech infrastructure</label>
-                        <label class="checkbox-label"><input type="checkbox" name="collaboration_needs" value="Legal, operational & financial weaving"> Legal, operational & financial weaving</label>
-                        <label class="checkbox-label"><input type="checkbox" name="collaboration_needs" value="Physicians, ceremonialists & energy workers"> Physicians, ceremonialists & energy workers</label>
-                        <label class="checkbox-label"><input type="checkbox" name="collaboration_needs" value="Conscious masculine leadership & sacred protection"> Conscious masculine leadership & sacred protection</label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="collaboration_needs" value="Other"> Other
-                        </label>
-                        <div class="nested-field">
-                            <input type="text" name="collaboration_needs_other_specify" placeholder='If "Other," please specify'>
-                        </div>
-                    </div>
-                </div>
-
-
-                <h2 class="section-title">Final Reflection</h2>
-
-                <div class="form-group">
-                    <label for="final_reflection">Is there anything else you'd like to share?</label>
-                    <textarea id="final_reflection" name="final_reflection" rows="4"></textarea>
-                </div>
-
-
-                <div class="form-group" style="margin-top: 30px;">
-                    <div class="choice-group">
-                        <label class="checkbox-label" style="font-weight: 700;">
-                            <input type="checkbox" name="consent" value="Granted" required> I consent to being contacted about collaboration. <span>*</span>
-                        </label>
-                    </div>
-                    <p class="form-notice" style="text-align: left; margin-top: 10px;"><strong>Note:</strong> Please avoid sharing protected health information in this form.</p>
-                </div>
-
-  <button type="submit" class="submit-btn">Submit Questionnaire</button>
-</form>
-
-<div id="success-message" style="display: none; padding: 20px; background-color: #d4edda; color: #155724; border-radius: 5px; margin-top: 20px;">
-  <strong>Success!</strong> Thanks for reaching out. We've received your information.
-</div>
-</div>
-
-
-        </div>
-    </main>
-
-    <footer>
-                <div class="footer-social">
-            <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener" aria-label="Substack">
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-        </div>
-<div class="footer-nav">
-            <a href="about.html">About</a>
-            <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-            <a href="chakras.html">Chakras</a>
-            <a href="sanctuaries.html">Sanctuaries</a>
-            <a href="offerings.html">Offerings</a>
-            <a href="institute.html">Institute</a>
-            <a href="Team.html">Team</a>
-            <a href="co-create.html">Co-Create</a>
-            <a href="technology.html">Tech & AI</a>
-            <a href="connect.html">Connect</a>
-        </div>
-        <p>Awakening Aphrodite is a global movement of communities reimagining healing through feminine intelligence, ritual, and AI-powered care.</p>
-        <p>Accessible. Decentralized. Designed for all.</p>
-        <p>&copy; 2026 Awakening Aphrodite. All Rights Reserved.</p>
-    </footer>
-
-<script>
-  const netlifyForm = document.getElementById('collaborate-form');
-  const successBox = document.getElementById('success-message');
-
-  if (netlifyForm) {
-    netlifyForm.addEventListener('submit', function(e) {
-      e.preventDefault(); 
-
-      // 1. Gather all form inputs natively
-      const formData = new FormData(netlifyForm);
-
-      // 2. Post directly to the relative root URL. 
-      // This automatically updates to match awakeningaphrodite.org natively.
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString()
-      })
-      .then((response) => {
-        if (response.ok) {
-          // Hide form and expose clean success message
-          netlifyForm.style.display = 'none';
-          if (successBox) successBox.style.display = 'block';
-        } else {
-          console.error('Submission processing error status:', response.status);
-          alert('Submission error. Please try again or contact us directly.');
-        }
-      })
-      .catch((error) => {
-        console.error('Network or processing error:', error);
-      });
-    });
-  }
-</script>
-	<script>
-		  const menuBtn = document.querySelector('.menu-toggle');
-		  const navContentBox = document.querySelector('.nav-content');
-
-		  if (menuBtn && navContentBox) {
-		    menuBtn.addEventListener('click', () => {
- 		     // Toggle the slide-down navigation view active
- 		     navContentBox.classList.toggle('active');
- 		   });
- 		 }
-	</script>
+      </form>
+      <p class="aa-newsletter-note">Signup opens with our newsletter provider to complete your subscription.</p>
+      <p class="aa-newsletter-note" id="prefooter-newsletter-status" role="status" hidden><strong>Thank you!</strong> Please confirm your subscription in the Mailchimp tab.</p>
+      <div class="aa-links">
+        <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+        <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita · Allison’s clinical practice</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+  </div>
+  <div class="footer-links">
+    <a href="kit.html">Equipment fund</a>
+    <a href="chakras.html">The chakras</a>
+    <a href="eros.html">Embodiment &amp; consent</a>
+    <a href="index.html">Home</a>
+    <a href="about.html">Our vision</a>
+    <a href="kauai.html">Kauaʻi pilot</a>
+    <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
+    <a href="sanctuaries.html">Sanctuaries</a>
+    <a href="offerings.html">Explore the work</a>
+    <a href="institute.html">Institute</a>
+    <a href="team.html">Our people</a>
+    <a href="co-create.html">Co-create</a>
+    <a href="technology.html">Technology &amp; AI</a>
+    <a href="connect.html">Connect</a>
+  </div>
+  <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. The Kauaʻi sanctuary and Institute are in development. Concept imagery depicts an imagined future.</p>
+  <p>© 2026 Awakening Aphrodite · <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a></p>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>

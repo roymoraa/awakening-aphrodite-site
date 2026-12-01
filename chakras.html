@@ -1,515 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Chakras | Awakening Aphrodite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #fafafa;
-            --bg-alt: #eeeeee;
-            --bg-dark: #333333;
-            --text-dark: #1a1a1a;
-            --text-muted: #666666;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --border-color: #eaeaea;
-            --plum: #6B4C57;
-
-            /* Muted earthy chakra accent tones */
-            --accent-root:        #7a5c52;  /* deep terracotta */
-            --accent-sacral:      #b07d5a;  /* warm amber-clay */
-            --accent-solar:       #a89060;  /* golden wheat */
-            --accent-heart:       #6b8c72;  /* sage green */
-            --accent-throat:      #5e7a8a;  /* dusty teal */
-            --accent-thirdeye:    #6b607a;  /* muted indigo */
-            --accent-crown:       #8a7a8a;  /* soft violet-gray */
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
-        a { color: var(--text-dark); text-decoration: none; transition: opacity 0.3s ease; }
-        a:hover { opacity: 0.6; }
-
-        /* Navigation */
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 1rem 5%;
-            display: flex; flex-direction: row; align-items: center;
-            z-index: 100; background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .logo {
-            margin-right: 2rem;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo a { transition: opacity 0.3s ease; display: inline-block; }
-        .logo img { max-height: 90px; width: auto; display: block; }
-
-        .nav-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            line-height: 1.3;
-            margin-bottom: 1.3rem;
-            color: var(--text-dark);
-            display: inline-block;
-        }
-
-        .nav-links {
-            display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem;
-            font-size: 0.85rem; letter-spacing: 1px;
-            line-height: 1;
-        }
-
-        /* Hero Layout */
-        .hero {
-            min-height: 60vh; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 12rem 5% 4rem 5%;
-            background-color: var(--bg-alt);
-            border-bottom: 1px solid #ddd;
-        }
-
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 2px; margin-bottom: 1.5rem; }
-        .hero-subheadline { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 400; letter-spacing: 1px; color: var(--text-muted); max-width: 850px; line-height: 1.6; }
-
-        /* Section Wrappers */
-        .section-wrapper { width: 100%; padding: 7rem 5%; border-bottom: 1px solid var(--border-color); }
-        .section-wrapper.base-bg { background-color: var(--bg-base); }
-        .section-wrapper.alt-bg { background-color: var(--bg-alt); }
-        .section-wrapper.dark-bg { background-color: var(--bg-dark); color: #fff; border-bottom: none; }
-
-        .text-block { max-width: 850px; margin: 0 auto; text-align: center; }
-        .text-block h2 { font-size: 2.8rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
-        .text-block p { font-size: 1.15rem; margin-bottom: 1.5rem; font-weight: 300; }
-
-        .dark-bg .text-block h2 { color: #fff; }
-        .dark-bg .text-block p { color: #ccc; }
-
-        /* Chakra descriptor line */
-        .chakra-descriptors {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1.4rem;
-            margin-bottom: 2rem;
-        }
-
-        /* Clinical inset block */
-        .clinical-block {
-            margin: 2rem auto 0 auto;
-            max-width: 650px;
-            border-left: 2px solid currentColor;
-            padding: 1rem 1.5rem;
-            text-align: left;
-            opacity: 0.85;
-        }
-
-        .clinical-block .clinical-label {
-            font-family: var(--font-sans);
-            font-size: 0.75rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 0.6rem;
-            display: block;
-            opacity: 0.7;
-        }
-
-        .clinical-block p {
-            font-size: 1rem !important;
-            font-family: var(--font-sans);
-            margin-bottom: 0 !important;
-            font-weight: 300;
-            line-height: 1.7;
-        }
-
-        /* Section tag */
-        .section-tag { font-family: var(--font-sans); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; display: block; text-align: center; }
-        .dark-bg .section-tag { color: #aaa; }
-
-        /* List */
-        .list-container { text-align: left; max-width: 500px; margin: 2rem auto; }
-        .list-container ul { list-style: none; }
-        .list-container li { margin-bottom: 0.6rem; font-size: 1.1rem; position: relative; padding-left: 1.5rem; font-weight: 300; }
-        .list-container li::before { content: "•"; position: absolute; left: 0; color: var(--text-muted); }
-
-        .btn {
-            display: inline-block; margin-top: 1.5rem; padding: 1.2rem 3.5rem; background: var(--text-dark);
-            color: #fff !important; font-family: var(--font-sans); letter-spacing: 1px; transition: all 0.3s ease;
-            text-transform: uppercase; font-size: 0.85rem; border: none; cursor: pointer;
-        }
-        .btn:hover { background: var(--plum); transform: translateY(-1px); }
-        .dark-bg .btn { background: #fff; color: var(--text-dark) !important; }
-
-        footer { padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border-color); background-color: var(--bg-base); }
-        .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
-        .footer-nav a { font-size: 0.9rem; color: var(--text-dark); letter-spacing: 1px; }
-        footer p { font-size: 0.9rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem auto; }
-
-        /* Footer Social Icons */
-        .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
-        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); color: var(--text-muted); transition: all 0.3s ease; }
-        .footer-social a:hover { opacity: 1; border-color: var(--text-dark); color: var(--text-dark); }
-        .footer-social svg { width: 18px; height: 18px; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-in { animation: fadeIn 1.2s ease-out forwards; }
-
-        /* Mobile */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 28px;
-            height: 20px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 1001;
-        }
-
-        .hamburger-bar {
-            width: 100%;
-            height: 2px;
-            background-color: #111111;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @media (max-width: 768px) {
-            nav.fade-in {
-                position: relative !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: space-between !important;
-                padding: 15px 20px !important;
-                background-color: #ffffff !important;
-                height: 70px !important;
-                box-sizing: border-box !important;
-            }
-
-            .menu-toggle {
-                display: flex !important;
-                position: static !important;
-                margin-left: auto !important;
-            }
-
-            .logo {
-                max-height: 45px !important;
-                display: flex !important;
-                align-items: center !important;
-            }
-
-            .logo img {
-                height: 40px !important;
-                width: auto !important;
-            }
-
-            .nav-content {
-                display: none;
-                position: absolute !important;
-                top: 70px !important;
-                left: 0 !important;
-                width: 100% !important;
-                background-color: #ffffff !important;
-                flex-direction: column !important;
-                align-items: center !important;
-                padding: 20px 0 50px 0 !important;
-                box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12) !important;
-                z-index: 1000 !important;
-                box-sizing: border-box !important;
-            }
-
-            .nav-content.active {
-                display: flex !important;
-            }
-
-            .brand-title {
-                font-size: 1.3rem !important;
-                letter-spacing: 2px !important;
-                margin-bottom: 20px !important;
-                text-align: center !important;
-                width: 100% !important;
-            }
-
-            .nav-links {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: center !important;
-                width: 100% !important;
-                gap: 18px !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-
-            .nav-links a {
-                font-size: 1.1rem !important;
-                width: 100% !important;
-                text-align: center !important;
-                padding: 5px 0 !important;
-            }
-
-            header.hero {
-                margin-top: 20px !important;
-                padding-top: 10px !important;
-            }
-
-            .clinical-block {
-                padding: 1rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Seven Chakras | Awakening Aphrodite</title>
+  <meta name="description" content="An integrative map linking the seven chakras with body regions, somatic practices, and nervous-system care conversations from Root to Crown.">
+  <meta name="theme-color" content="#503544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/logo.png">
 </head>
 <body>
-
-    <nav class="fade-in">
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/logo.png" alt="Awakening Aphrodite Logo">
-            </a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/logo.png" alt="Awakening Aphrodite emblem" width="96" height="96">
+    <span>Awakening Aphrodite<small>HEALING · BELONGING · ALIVENESS</small></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="about.html">Vision</a>
+      <a href="kauai.html">Kauaʻi pilot</a>
+      <a href="eros.html">Embodiment &amp; consent</a>
+      <a href="chakras.html" aria-current="page">The chakras</a>
+      <a href="offerings.html">Care &amp; offerings</a>
+      <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita</a>
+      <a href="co-create.html">Co-create</a>
+      <a class="aa-nav-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero"><div><p class="eyebrow">The seven chakras</p><h1>Rooted in the body.<br>Room to <em>unfold.</em></h1></div><div><p>We draw on the chakra tradition as a spiritual and reflective map of embodied experience. We use its symbols and themes as invitations to explore.</p></div></section><figure class="editorial-image"><img src="images/rest-and-water.jpg" alt="Concept of water, greenery, and quiet retreat spaces" loading="lazy"><figcaption>AI-created concept · An atmosphere for slowing down and listening within.</figcaption></figure><section class="section"><div class="text"><p class="eyebrow">Physical &amp; energetic experience</p><h2>Two ways of listening<br>to the same person.</h2><p>The nervous system gives us physical pathways for sensing the body. The chakra tradition offers a spiritual language for reflecting on that experience: rootedness, pleasure, agency, connection, voice, intuition, and meaning.</p><p>Within Sacred Neurophysiology, we explore where these perspectives meet. A sensation may be described through its location and physical qualities, while also carrying emotional or spiritual meaning for the person experiencing it. One description need not erase the other.</p><p>The chakra map is an invitation to inquiry. Your experience and interpretation remain your own.</p><a class="button" href="sacred-neurophysiology.html#body-and-energy">The nervous system as a meeting place</a></div></section><section class="section"><details><summary>01 · Root</summary><p><strong>Safety, grounding, belonging, and our relationship with support.</strong></p><p>The root invites attention to what helps us feel held: the ground beneath us, food, rest, shelter, reliable relationships, and practical support. In the community vision, this includes a place to land and the freedom to receive care.</p><p class="chakra-question">An invitation: <em>What helps me feel supported enough to be here?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Root + Caudal Epidural</h3><p>Ozonated 5% dextrose hydrodissection targeting the sacral, lumbar, pudendal, and femoral nerves.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Grounding through the feet, gentle movement, supported rest, and attention to practical sources of safety and support.</p><p><strong>Care conversation:</strong> Assessment of low-back, leg, or pelvic pain; pelvic-floor physical therapy; targeted sacral or pudendal nerve care. A caudal epidural may be discussed for an appropriate spinal pain condition.</p><a href="sacred-neurophysiology.html#care-root">Explore this region’s care pathways</a></div></details><details><summary>02 · Sacral</summary><p><strong>Pleasure, sensation, creativity, desire, and choice.</strong></p><p>The sacral offers a lens for our relationship with sensation and the things that bring life into movement: music, water, play, sensuality, intimacy, and making something new. Curiosity and boundaries can sit alongside pleasure; there is no expectation to feel or express desire in a particular way.</p><p class="chakra-question">An invitation: <em>What feels nourishing, enlivening, or creatively possible?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Sacral + Hypogastric Plexus &amp; Sciatic</h3><p>Ozonated 5% dextrose hydrodissection targeting the hypogastric, sciatic, pelvic, genitofemoral, and obturator nerves.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Gentle pelvic movement, sensory awareness, creative practice, and space to explore pleasure, intimacy, or choice at your own pace.</p><p><strong>Care conversation:</strong> Pelvic-floor care and evaluation of pelvic nerve pain. A pudendal or hypogastric plexus block may be considered for a diagnosed pelvic pain condition.</p><a href="sacred-neurophysiology.html#care-sacral">Explore this region’s care pathways</a></div></details><details><summary>03 · Solar plexus</summary><p><strong>Agency, boundaries, identity, and the capacity to act.</strong></p><p>The solar plexus invites reflection on choice and direction: recognizing a yes or a no, naming a need, and taking a step that feels like our own. Agency may include action, asking for help, or choosing to pause.</p><p class="chakra-question">An invitation: <em>Where do I have a choice, and what matters to me?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Solar Plexus + Celiac Plexus</h3><p>Ozonated 5% dextrose hydrodissection targeting the celiac plexus, subcostal nerves, and thoracolumbar fascia.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Noticing the breath without forcing it, exploring a clear yes or no, gentle movement, and naming needs and intentions.</p><p><strong>Care conversation:</strong> Evaluation of abdominal pain and digestive concerns. Celiac plexus procedures may be discussed for selected severe abdominal pain conditions.</p><a href="sacred-neurophysiology.html#care-solar-plexus">Explore this region’s care pathways</a></div></details><details><summary>04 · Heart</summary><p><strong>Connection, grief, tenderness, and receiving care.</strong></p><p>The heart offers language for the tenderness of relationship: love, loss, care, and the vulnerability of being seen. Connection can grow through ordinary moments of kindness, alongside the boundaries that allow trust to develop at a workable pace.</p><p class="chakra-question">An invitation: <em>What kind of connection can I welcome today?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Heart + Stellate Ganglion</h3><p>Ozonated 5% dextrose hydrodissection targeting the stellate ganglion and brachial/interscalene plexus.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Comfortable breathing, gentle chest and shoulder movement, grief support, and practices of offering and receiving care.</p><p><strong>Care conversation:</strong> Assessment of chest, neck, or upper-limb symptoms and appropriate care. Stellate ganglion block is one pathway for selected sympathetic pain conditions; its use for PTSD requires a separate discussion of the evolving evidence.</p><a href="sacred-neurophysiology.html#care-heart">Explore this region’s care pathways</a></div></details><details><summary>05 · Throat</summary><p><strong>Voice, expression, listening, and truth.</strong></p><p>The throat invites us to notice how we communicate, listen, and give shape to what is inside. Expression may arrive through speech, song, writing, gesture, or a clear boundary. Silence can also be a chosen form of expression.</p><p class="chakra-question">An invitation: <em>What wants to be expressed, and how would I like to express it?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Throat + Cervical Plexus</h3><p>Ozonated 5% dextrose hydrodissection targeting the cervical plexus, ansa cervicalis, vagus nerve, and brachial roots.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Humming, singing, expressive writing, supported neck movement, listening, and practicing boundaries in conversation.</p><p><strong>Care conversation:</strong> Evaluation of neck pain, movement, and voice concerns; physical therapy or voice therapy when appropriate. Targeted cervical nerve or fascial work may be discussed after assessment.</p><a href="sacred-neurophysiology.html#care-throat">Explore this region’s care pathways</a></div></details><details><summary>06 · Third eye</summary><p><strong>Imagination, discernment, intuition, and perspective.</strong></p><p>The third eye offers a lens for the relationship between inner knowing and thoughtful inquiry. Intuition, imagination, evidence, and feedback can all contribute to discernment. We make room for insight while allowing our interpretations to change.</p><p class="chakra-question">An invitation: <em>What am I noticing, and what else might be true?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Third Eye + Occipital &amp; Trigeminal</h3><p>Ozonated 5% dextrose hydrodissection targeting the occipital, suboccipital, trigeminal, and trochlear nerves.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Quiet attention, journaling, guided reflection, visual rest, and exploring an insight with curiosity and discernment.</p><p><strong>Care conversation:</strong> Assessment of headaches and head or neck pain. Occipital nerve blocks may be considered for specific headache or occipital pain diagnoses.</p><a href="sacred-neurophysiology.html#care-third-eye">Explore this region’s care pathways</a></div></details><details><summary>07 · Crown</summary><p><strong>Meaning, mystery, stillness, and spiritual connection.</strong></p><p>The crown invites reflection on purpose, wonder, and our relationship with something larger than ourselves. This may be spiritual, ecological, creative, or deeply personal. No particular belief or expanded state is required.</p><p class="chakra-question">An invitation: <em>What gives me a sense of meaning or connection?</em></p><div class="founder-treatment-map"><h3>Clinical Treatment — Crown + C1–C2 &amp; Cranial Fascia</h3><p>Ozonated 5% dextrose hydrodissection targeting C1–C2 and the cranial fascia.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><div class="chakra-examples"><h3>Ideas to explore</h3><p>Meditation, stillness, time in nature, contemplative practice, and integration of meaningful experiences.</p><p>The founding map associates the crown with C1–C2 and cranial fascia. Clinical care is selected through assessment of the person’s condition, rather than from the chakra association alone.</p><p><strong>Care conversation:</strong> Assessment of head or upper-neck symptoms, with physical therapy or other targeted care when indicated. There is no standard injection assigned to the crown chakra; treatment follows the clinical condition.</p><a href="sacred-neurophysiology.html#care-crown">Explore this region’s care pathways</a></div></details></section><section class="section"><div class="text"><p class="eyebrow">A framework for lived experience</p><h2>Seven threads.<br>One whole person.</h2><p>The chakras offer language for experiences that matter in community: safety, pleasure, agency, love, voice, perspective, and meaning. People may use this map spiritually, reflectively, or simply as an invitation to pay attention.</p><p>We use this spiritual and experiential chakra framework throughout Awakening Aphrodite.</p></div><div class="table-wrap"><table><thead><tr><th>Chakra</th><th>Reflective themes</th><th>Body regions in our integrative map</th></tr></thead><tbody><tr><td>Root</td><td>Safety · Grounding · Belonging</td><td>Pelvic, sacral, and lower-body pathways</td></tr><tr><td>Sacral</td><td>Pleasure · Creativity · Desire</td><td>Pelvic and hypogastric regions</td></tr><tr><td>Solar plexus</td><td>Agency · Boundaries · Identity</td><td>Abdominal and celiac plexus region</td></tr><tr><td>Heart</td><td>Connection · Grief · Compassion</td><td>Chest and cervicothoracic regions</td></tr><tr><td>Throat</td><td>Voice · Truth · Expression</td><td>Cervical region and pathways associated with the neck</td></tr><tr><td>Third eye</td><td>Intuition · Clarity · Perspective</td><td>Cranial and occipital regions</td></tr><tr><td>Crown</td><td>Meaning · Mystery · Awareness</td><td>Upper cervical and cranial regions</td></tr></tbody></table></div><p class="note">The regions and chakra themes are brought together here as an interpretive map.</p></section><section class="section dark"><div class="text"><p class="eyebrow">Embodiment &amp; clinical care</p><h2>A map for reflection.<br>Individual choices for care.</h2><p>Movement, rest, emotional reflection, creativity, erotic exploration, and relationship may offer different ways to engage with these themes. Every practice is optional.</p><p>Sacred Neurophysiology brings this reflective language into dialogue with clinical anatomy. Specific procedures, including nerve and plexus work, require their own assessment, evidence discussion, and informed consent.</p><a class="button light" href="sacred-neurophysiology.html">Explore the clinical framework</a><a class="button light" href="eros.html">Embodiment &amp; consent</a></div></section><section class="closing"><p class="eyebrow">An invitation</p><h2>There is room for<br>what you bring.</h2><p>Help shape a future where care, creativity, and belonging are part of everyday life.</p><a class="button " href="co-create.html">Find your way in</a><a class="button light" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Support the work</a></section>
+</main>
+<section class="aa-support" id="support">
+  <div class="aa-support-inner">
+    <div>
+      <h2>Help this vision<br>take root.</h2>
+      <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. Donations are made through our Omprakash project page.</p>
+      <p>Your support can help develop the community vision, access to care, and the proposed model for sponsored threshold stays.</p>
+      <a class="aa-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate through Omprakash</a>
+    </div>
+    <div>
+      <h2>Stay connected.</h2>
+      <p>Receive writings, community updates, and invitations as Awakening Aphrodite and the Kauaʻi vision unfold.</p>
+      <form class="aa-newsletter" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" data-newsletter="mailchimp" data-status-target="prefooter-newsletter-status">
+        <label for="aa-newsletter-email">Email address</label>
+        <div class="aa-newsletter-row">
+          <input id="aa-newsletter-email" name="EMAIL" type="email" autocomplete="email" required placeholder="Your email address">
+          <button type="submit">Join the newsletter</button>
         </div>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-        </button>
-        <div class="nav-content">
-            <a href="index.html" class="brand-title">Awakening Aphrodite</a>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-                <a href="chakras.html">Chakras</a>
-                <a href="sanctuaries.html">Sanctuaries</a>
-                <a href="offerings.html">Offerings</a>
-                <a href="institute.html">Institute</a>
-                <a href="team.html">Team</a>
-                <a href="co-create.html">Co-Create</a>
-                <a href="technology.html">Tech & AI</a>
-                <a href="connect.html">Connect</a>
-            </div>
+        <div class="visually-hidden" aria-hidden="true">
+          <input type="text" name="b_bcb0db18fb72cebd04235598b_ee0f5e13e1" tabindex="-1" value="">
         </div>
-    </nav>
-
-    <header class="hero fade-in">
-        <h1>The Chakras</h1>
-        <p class="hero-subheadline">A map of the body's energy centers — each one a meeting point between sacred anatomy, neurophysiology, and lived human experience.</p>
-    </header>
-
-    <!-- Introduction -->
-    <div class="section-wrapper base-bg fade-in">
-        <section class="text-block">
-            <span class="section-tag">Sacred Anatomy</span>
-            <h2>Where Energy Meets Physiology</h2>
-            <p>The chakra system offers one of humanity's oldest maps of embodied consciousness — seven centers running along the vertical axis of the body, each governing distinct dimensions of feeling, function, and awareness.</p>
-            <p>At Awakening Aphrodite, we hold the chakras not as abstract spiritual concepts, but as lived anatomical territories: nerve plexuses, fascial networks, and autonomic hubs that shape how we experience safety, sensation, power, love, expression, intuition, and transcendence.</p>
-            <p>Our clinical work uses sequential ozonated 5% dextrose hydrodissections to address each chakra's corresponding neural structures — meeting the ancient map with precision medicine.</p>
-            <p>The result is not simply physical relief. It is often a profound return to self.</p>
-        </section>
+      </form>
+      <p class="aa-newsletter-note">Signup opens with our newsletter provider to complete your subscription.</p>
+      <p class="aa-newsletter-note" id="prefooter-newsletter-status" role="status" hidden><strong>Thank you!</strong> Please confirm your subscription in the Mailchimp tab.</p>
+      <div class="aa-links">
+        <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+        <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita · Allison’s clinical practice</a>
+      </div>
     </div>
-
-    <!-- Chakra-Focused Treatments Overview -->
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Clinical Framework</span>
-            <h2>Chakra-Focused Treatments</h2>
-            <p>Individual treatments may focus on areas traditionally associated with the body's energetic centers, combining targeted nervous system work with energetic integration practices.</p>
-
-            <div class="list-container">
-                <ul>
-                    <li>Root chakra nervous system releases</li>
-                    <li>Sacral and pelvic nerve pathway work</li>
-                    <li>Solar plexus autonomic regulation</li>
-                    <li>Heart-centered trauma reset techniques</li>
-                    <li>Vagal corridor and throat pathway treatments</li>
-                    <li>Cranial and occipital nerve releases</li>
-                </ul>
-            </div>
-
-            <p>Each treatment corresponds to a specific chakra region and its underlying neural architecture, explored in detail below.</p>
-        </section>
-    </div>
-
-    <!-- Root Chakra -->
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">First Chakra</span>
-            <h2 style="color: var(--accent-root);">Root</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-root);">Safety • Grounding • Belonging • Survival</div>
-            <p>The Root Chakra anchors us to the earth and to our most fundamental sense of safety in the body.</p>
-            <p>It governs the instinct to survive, the felt sense of belonging, and the capacity to feel held by the ground beneath us. When the root is dysregulated, life can feel chronically threatening — even when it is not.</p>
-            <p>Healing here invites a return to groundedness, physical safety, and the primal trust that the body is a home worth inhabiting.</p>
-            <div class="clinical-block" style="color: var(--accent-root); border-color: var(--accent-root);">
-                <span class="clinical-label">Clinical Treatment — Root + Caudal Epidural</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting the sacral, lumbar, pudendal, and femoral nerves.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Sacral Chakra -->
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Second Chakra</span>
-            <h2 style="color: var(--accent-sacral);">Sacral</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-sacral);">Pleasure • Creativity • Desire • Flow</div>
-            <p>The Sacral Chakra is the seat of sensation, creative life force, and erotic intelligence.</p>
-            <p>It governs our capacity to feel pleasure, move with desire, and receive the richness of embodied experience. Disruptions here can manifest as numbness, shame, disconnection from the body, or difficulty accessing joy and intimacy.</p>
-            <p>Healing here restores the body's relationship with sensation, fluidity, and the sacred intelligence of desire.</p>
-            <div class="clinical-block" style="color: var(--accent-sacral); border-color: var(--accent-sacral);">
-                <span class="clinical-label">Clinical Treatment — Sacral + Hypogastric Plexus & Sciatic</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting the hypogastric, sciatic, pelvic, genitofemoral, and obturator nerves.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Solar Plexus Chakra -->
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Third Chakra</span>
-            <h2 style="color: var(--accent-solar);">Solar Plexus</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-solar);">Power • Will • Digestion • Identity</div>
-            <p>The Solar Plexus is the center of personal power, self-determination, and metabolic fire.</p>
-            <p>It governs our capacity to act with conviction, digest both food and experience, and hold a stable sense of self in the world. When this center is constricted, we may struggle with agency, direction, or the ability to move through life with confidence.</p>
-            <p>Healing here reignites vitality, sovereignty, and the deep knowing of who we are.</p>
-            <div class="clinical-block" style="color: var(--accent-solar); border-color: var(--accent-solar);">
-                <span class="clinical-label">Clinical Treatment — Solar Plexus + Celiac Plexus</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting the celiac plexus, subcostal nerves, and thoracolumbar fascia.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Heart Chakra -->
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Fourth Chakra</span>
-            <h2 style="color: var(--accent-heart);">Heart</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-heart);">Love • Grief • Connection • Compassion</div>
-            <p>The Heart Chakra is the integrating center — the bridge between the body below and the sky above.</p>
-            <p>It governs our capacity for love, grief, tenderness, and true connection. The heart holds both the ache of loss and the expansiveness of belonging. When guarded, the chest contracts and connection dims. When open, we become capable of receiving and offering love with our whole being.</p>
-            <p>Healing here softens armoring around the heart and restores the capacity for genuine intimacy.</p>
-            <div class="clinical-block" style="color: var(--accent-heart); border-color: var(--accent-heart);">
-                <span class="clinical-label">Clinical Treatment — Heart + Stellate Ganglion</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting the stellate ganglion and brachial/interscalene plexus.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Throat Chakra -->
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Fifth Chakra</span>
-            <h2 style="color: var(--accent-throat);">Throat</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-throat);">Truth • Voice • Expression • Resonance</div>
-            <p>The Throat Chakra is the gateway of authentic expression and the body's capacity to speak what is true.</p>
-            <p>It governs voice, communication, the ability to say no and yes with integrity, and the felt sense of being heard. When constricted — often from early silencing, trauma, or chronic stress — expression becomes effortful, and truth stays locked inside.</p>
-            <p>Healing here restores the flow between inner knowing and outer voice.</p>
-            <div class="clinical-block" style="color: var(--accent-throat); border-color: var(--accent-throat);">
-                <span class="clinical-label">Clinical Treatment — Throat + Cervical Plexus</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting the cervical plexus, ansa cervicalis, vagus nerve, and brachial roots.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Third Eye Chakra -->
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Sixth Chakra</span>
-            <h2 style="color: var(--accent-thirdeye);">Third Eye</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-thirdeye);">Intuition • Clarity • Vision • Perception</div>
-            <p>The Third Eye is the seat of inner knowing, pattern recognition, and the capacity to see beyond the surface of things.</p>
-            <p>It governs intuition, imagination, discernment, and the ability to perceive truth without external validation. When this center is clouded — by chronic pain, dissociation, or sensory overwhelm — clarity dims and we lose trust in our own perception.</p>
-            <p>Healing here restores trust in the body's intelligence and the subtle signals that guide us.</p>
-            <div class="clinical-block" style="color: var(--accent-thirdeye); border-color: var(--accent-thirdeye);">
-                <span class="clinical-label">Clinical Treatment — Third Eye + Occipital & Trigeminal</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting the occipital, suboccipital, trigeminal, and trochlear nerves.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Crown Chakra -->
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Seventh Chakra</span>
-            <h2 style="color: var(--accent-crown);">Crown</h2>
-            <div class="chakra-descriptors" style="color: var(--accent-crown);">Consciousness • Transcendence • Mystery • Awe</div>
-            <p>The Crown Chakra opens us to dimensions of experience beyond the personal — to stillness, presence, and the felt sense of being part of something vast and unnameable.</p>
-            <p>It governs our capacity for expanded awareness, spiritual connection, and the kind of peace that does not depend on circumstances. When this center is closed, life can feel flat, isolated, or without deeper meaning.</p>
-            <p>Healing here invites the return of wonder, reverence, and connection to the sacred.</p>
-            <div class="clinical-block" style="color: var(--accent-crown); border-color: var(--accent-crown);">
-                <span class="clinical-label">Clinical Treatment — Crown + C1–C2 & Cranial Fascia</span>
-                <p>Ozonated 5% dextrose hydrodissection targeting C1–C2 and the cranial fascia.</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- Closing -->
-    <div class="section-wrapper dark-bg">
-        <section class="text-block" style="padding: 2rem 0;">
-            <h2 style="margin-bottom: 1.5rem;">The Vertical Channel</h2>
-            <p>The chakras do not function in isolation.</p>
-            <p>They are a living conversation — root to crown, body to sky — each one influencing the others in a continuous loop of energy, sensation, emotion, and awareness.</p>
-            <p>When one center is constricted, the whole system reorganizes around it.</p>
-            <p>When coherence is restored, the entire column can breathe again.</p>
-            <p>This is the territory we work in: where ancient wisdom and modern medicine meet inside the body.</p>
-            <a href="sacred-neurophysiology.html" class="btn">Explore Sacred Neurophysiology</a>
-        </section>
-    </div>
-
-    <footer>
-        <div class="footer-social">
-            <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener" aria-label="Substack">
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-        </div>
-        <div class="footer-nav">
-            <a href="about.html">About</a>
-            <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-            <a href="chakras.html">Chakras</a>
-            <a href="sanctuaries.html">Sanctuaries</a>
-            <a href="offerings.html">Offerings</a>
-            <a href="institute.html">Institute</a>
-            <a href="team.html">Team</a>
-            <a href="co-create.html">Co-Create</a>
-            <a href="technology.html">Tech & AI</a>
-            <a href="connect.html">Connect</a>
-        </div>
-        <p>Awakening Aphrodite. Exploring embodied healing, nervous system restoration, and community-centered transformation.</p>
-        <p>&copy; 2026 Awakening Aphrodite. All Rights Reserved.</p>
-    </footer>
-
-    <script>
-        const menuBtn = document.querySelector('.menu-toggle');
-        const navContentBox = document.querySelector('.nav-content');
-
-        if (menuBtn && navContentBox) {
-            menuBtn.addEventListener('click', () => {
-                navContentBox.classList.toggle('active');
-            });
-        }
-    </script>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+  </div>
+  <div class="footer-links">
+    <a href="kit.html">Equipment fund</a>
+    <a href="chakras.html">The chakras</a>
+    <a href="eros.html">Embodiment &amp; consent</a>
+    <a href="index.html">Home</a>
+    <a href="about.html">Our vision</a>
+    <a href="kauai.html">Kauaʻi pilot</a>
+    <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
+    <a href="sanctuaries.html">Sanctuaries</a>
+    <a href="offerings.html">Explore the work</a>
+    <a href="institute.html">Institute</a>
+    <a href="team.html">Our people</a>
+    <a href="co-create.html">Co-create</a>
+    <a href="technology.html">Technology &amp; AI</a>
+    <a href="connect.html">Connect</a>
+  </div>
+  <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. The Kauaʻi sanctuary and Institute are in development. Concept imagery depicts an imagined future.</p>
+  <p>© 2026 Awakening Aphrodite · <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a></p>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>
