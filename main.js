@@ -42,7 +42,7 @@
   });
 
   /* 2. Netlify Forms AJAX Enhancement (collaborate & kauai-inquiry) */
-  document.querySelectorAll('form[data-netlify="true"]').forEach(function (form) {
+  document.querySelectorAll('form[data-status-target]:not([data-newsletter])').forEach(function (form) {
     var statusId = form.getAttribute('data-status-target');
     var statusEl = statusId ? document.getElementById(statusId) : null;
 
