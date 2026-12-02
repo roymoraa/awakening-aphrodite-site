@@ -1,479 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sacred Neurophysiology | Awakening Aphrodite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #fafafa;
-            --bg-alt: #eeeeee;
-            --bg-dark: #333333;
-            --text-dark: #1a1a1a;
-            --text-muted: #666666;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --border-color: #eaeaea;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
-        a { color: var(--text-dark); text-decoration: none; transition: opacity 0.3s ease; }
-        a:hover { opacity: 0.6; }
-
-        /* Navigation: Perfectly Balanced Header matching index.html layout */
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 1rem 5%;
-            display: flex; flex-direction: row; align-items: center;
-            z-index: 100; background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .logo { 
-            margin-right: 2rem; 
-            flex-shrink: 0; 
-            display: flex;
-            align-items: center;
-        }
-
-        .logo a { transition: opacity 0.3s ease; display: inline-block; }
-        
-        .logo img { 
-            max-height: 90px; 
-            width: auto; 
-            display: block; 
-        }
-
-        .nav-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            line-height: 1.3;
-            margin-bottom: 1.3rem;
-            color: var(--text-dark);
-            display: inline-block;
-        }
-
-        .nav-links { 
-            display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem; 
-            font-size: 0.85rem; letter-spacing: 1px; 
-            line-height: 1;
-        }
-
-        /* Hero Layout */
-        .hero {
-            min-height: 60vh; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 12rem 5% 4rem 5%;
-            background-color: var(--bg-alt);
-            border-bottom: 1px solid #ddd;
-        }
-
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 2px; margin-bottom: 1.5rem; }
-        .hero-subheadline { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 400; letter-spacing: 1px; color: var(--text-muted); max-width: 850px; line-height: 1.6; }
-
-        /* Full Width Wrapper for backgrounds */
-        .section-wrapper { width: 100%; padding: 6rem 5%; }
-        .section-wrapper.base-bg { background-color: var(--bg-base); }
-        .section-wrapper.alt-bg { background-color: var(--bg-alt); }
-        .section-wrapper.dark-bg { background-color: var(--bg-dark); color: #fff; }
-
-        .text-block { max-width: 950px; margin: 0 auto; text-align: center; }
-        .text-block h2 { font-size: 2.2rem; margin-bottom: 1.5rem; letter-spacing: 1px; }
-        .text-block p { font-size: 1.15rem; margin-bottom: 1.5rem; font-weight: 300; }
-        
-        .dark-bg .text-block h2 { color: #fff; }
-        .dark-bg .text-block p { color: #ccc; }
-        
-        /* Subtle Tags */
-        .section-tag { font-family: var(--font-sans); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; display: block; text-align: center; }
-        .dark-bg .section-tag { color: #aaa; }
-
-        /* List Styling */
-        .list-container { text-align: left; max-width: 500px; margin: 2rem auto; }
-        .list-container ul { list-style: none; }
-        .list-container li { margin-bottom: 0.6rem; font-size: 1.1rem; position: relative; padding-left: 1.5rem; font-weight: 300; }
-        .list-container li::before { content: "•"; position: absolute; left: 0; color: var(--text-muted); }
-        .dark-bg .list-container li::before { color: #aaa; }
-
-        .btn {
-            display: inline-block; margin-top: 1.5rem; padding: 1.2rem 3.5rem; background: var(--text-dark);
-            color: #fff !important; font-family: var(--font-sans); letter-spacing: 1px; transition: opacity 0.3s ease;
-            text-transform: uppercase; font-size: 0.85rem; border: none; cursor: pointer;
-        }
-        .btn:hover { opacity: 0.8; }
-        
-        .dark-bg .btn { background: #fff; color: var(--text-dark) !important; }
-
-        footer { padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border-color); background-color: var(--bg-base); }
-        .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
-        .footer-nav a { font-size: 0.9rem; color: var(--text-dark); letter-spacing: 1px; }
-        footer p { font-size: 0.9rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem auto; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-in { animation: fadeIn 1.2s ease-out forwards; }
-		/* --- Desktop Reset / Defaults --- */
-		.menu-toggle {
-		    display: none; /* Hidden entirely on standard screens */
- 		   flex-direction: column;
- 		   justify-content: space-between;
- 		   width: 28px;
- 		   height: 20px;
- 		   background: transparent;
- 		   border: none;
- 		   cursor: pointer;
- 		   padding: 0;
- 		   z-index: 1001;
-		}
-
-		.hamburger-bar {
-  		  width: 100%;
-		    height: 2px;
- 		   background-color: #111111; /* Standard dark charcoal text match */
- 		   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-		}
-
-		/* --- Mobile Breakpoint Optimization --- */
-		@media (max-width: 768px) {
- 		   /* 1. Ensure the main navigation bar has a solid background and clear height */
- 		   nav.fade-in {
- 		       position: relative !important;
-  		      display: flex !important;
-  		      align-items: center !important;
-  		      justify-content: space-between !important;
-  		      padding: 15px 20px !important;
-   		     background-color: #ffffff !important;
-  		      height: 70px !important; /* Forces a standard clear boundary */
-   		     box-sizing: border-box !important;
-  		  }
-
- 		   /* 2. Position the toggle cleanly on the right inside that header space */
- 		   .menu-toggle {
- 		       display: flex !important;
- 		       position: static !important; /* Removes absolute positioning conflicts */
- 		       margin-left: auto !important;
-		    }
-
-		    /* 3. Re-align your logo inside the mobile bar */
- 		   .logo {
- 		       max-height: 45px !important;
- 		       display: flex !important;
- 		       align-items: center !important;
- 		   }
-    
- 		   .logo img {
- 		       height: 40px !important;
- 		       width: auto !important;
- 		   }
-
- 		   /* 4. Transform the menu drop-down overlay to sit perfectly below the 70px header */
- 		   .nav-content {
- 		       display: none; 
- 		       position: absolute !important;
- 		       top: 70px !important; 
- 		       left: 0 !important;
-		        width: 100% !important;
-        		background-color: #ffffff !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      /* Increased bottom padding from 30px to 50px for a cleaner frame */
-  		      padding: 20px 0 50px 0 !important; 
-   		     /* Deepened the shadow slightly to cleanly mask background text */
-  		      box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12) !important; 
-  		      z-index: 1000 !important;
-  		      box-sizing: border-box !important;
- 		   }
-
-		    /* When the mobile menu is open */
- 		   .nav-content.active {
- 		       display: flex !important;
- 		   }
-
- 		   /* Clean text title inside the menu dropdown */
-  		  .brand-title {
-  		      font-size: 1.3rem !important;
-   		     letter-spacing: 2px !important;
-  		      margin-bottom: 20px !important;
-   		     text-align: center !important;
-   		     width: 100% !important;
-  		  }
-
-  		  /* Clear vertical stack formatting for link items */
- 		   .nav-links {
-  		      display: flex !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      width: 100% !important;
-   		     gap: 18px !important;
-   		     margin: 0 !important;
-  		      padding: 0 !important;
- 		   }
-
-		    .nav-links a {
-  		      font-size: 1.1rem !important;
-  		      width: 100% !important;
-  		      text-align: center !important;
-   		     padding: 5px 0 !important;
-  		  }
-
- 		   /* 5. FIX: Ensure your page's Hero content section doesn't slide under the navbar */
- 		   header.hero {
- 		       margin-top: 20px !important; /* Adds a safety margin below the nav bar */
- 		       padding-top: 10px !important;
- 		   }
-		}
-    
-        /* Footer Social Icons */
-        .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
-        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); color: var(--text-muted); transition: all 0.3s ease; }
-        .footer-social a:hover { opacity: 1; border-color: var(--text-dark); color: var(--text-dark); }
-        .footer-social svg { width: 18px; height: 18px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sacred Neurophysiology | Awakening Aphrodite</title>
+  <meta name="description" content="Dr. Allison Mulcahy’s integrative framework connecting autonomic nervous-system care, ultrasound-guided clinical pathways, somatic experience, eros, and consciousness.">
+  <meta name="theme-color" content="#503544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/logo.png">
 </head>
 <body>
-
-    <nav class="fade-in">
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/logo.png" alt="Awakening Aphrodite Logo">
-            </a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/logo.png" alt="Awakening Aphrodite emblem" width="120" height="120">
+    <span>Awakening Aphrodite<small>HEALING · BELONGING · ALIVENESS</small></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="about.html">Vision</a>
+      <a href="kauai.html">Kauaʻi pilot</a>
+      <a href="eros.html">Embodiment &amp; consent</a>
+      <a href="chakras.html">The chakras</a>
+      <a href="offerings.html">Care &amp; offerings</a>
+      <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita</a>
+      <a href="co-create.html">Co-create</a>
+      <a class="aa-nav-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero"><div><p class="eyebrow">Medicine · Somatic experience · Eros · Consciousness</p><h1>Where physiology<br>meets <em>lived experience.</em></h1></div><div><p>Sacred Neurophysiology is Allison’s evolving integrative framework for exploring nervous-system care, embodiment, emotion, sexuality, and consciousness.</p><a class="button " href="offerings.html">Explore clinical consultations</a></div></section><section class="section" id="codex-foundations"><div class="text"><p class="eyebrow">The heart of the Awakening Aphrodite framework</p><h2>Where science meets<br>embodied aliveness.</h2><p class="lead">Sacred Neurophysiology brings clinical precision into conversation with sensation, emotion, pleasure, intuition, and the spiritual dimensions of being human.</p><p>In the Awakening Aphrodite Codex, the nervous system is described as a sacred instrument: a living meeting place for physiology, personal history, relationship, and consciousness. This is the philosophical heart of the framework—a way of listening to the whole person.</p><p>The body is understood as carrying experience and adaptation, protecting boundaries, sensing connection, and participating in desire and creativity. The invitation is to explore what helps us feel more at home in ourselves.</p><p>This work welcomes people across genders, orientations, identities, and lived experiences. Every body belongs in the conversation.</p></div></section>
+<section class="section dark"><div class="text"><p class="eyebrow">The nervous system as portal</p><h2>A living thread<br>between biology and meaning.</h2><p>The nervous system helps us sense, move, respond, and regulate bodily functions. Our experience of it is also personal: a quickened heartbeat, a held breath, the warmth of connection, or a sense of ease.</p><p>The Codex uses the language of a portal between physical and subtle experience. Within this spiritual framework, energy describes qualities people may feel as vitality, flow, contraction, openness, or connection.</p><p>Clinical understanding, somatic awareness, and a person’s own meaning can inform a shared inquiry. We can attend to symptoms and anatomy while making space for grief, desire, identity, intuition, and the things that are difficult to put into words.</p></div></section>
+<section class="section"><div class="text"><p class="eyebrow">Eros &amp; feminine intelligence</p><h2>Making room for<br>the pulse of life.</h2><p class="lead">Eros, in the Codex, is life force: the capacity to feel, desire, create, connect, and experience pleasure.</p><p>It includes sexuality and also the aliveness of music, movement, curiosity, beauty, and relationship. Feminine intelligence names qualities of receptivity, intuition, relationality, emergence, and embodied knowing that can be expressed by people of every gender.</p><p>These dimensions belong in a conversation about wholeness. They are approached through choice, consent, respect for boundaries, and an individual’s pace.</p><p>Medical care and any experiential or educational offering have distinct agreements. A person’s access to care never depends on participation in erotic or spiritual practices.</p></div></section>
+<section class="section dark"><div class="text"><p class="eyebrow">The Codex’s chakra–plexus map</p><h2>A vertical channel<br>for embodied inquiry.</h2><p>The Codex places the seven chakras alongside anatomical regions to explore themes of survival, pleasure, power, love, expression, intuition, and consciousness. These are spiritual and experiential associations, rather than established anatomical equivalences or predictions of treatment effects.</p><div class="codex-table"><table><thead><tr><th>Chakra</th><th>Anatomical association in the Codex</th><th>Theme for inquiry</th></tr></thead><tbody><tr><td>Root</td><td>Pelvic plexus and the base of the body</td><td>Earth · safety · grounding · belonging</td></tr><tr><td>Sacral</td><td>Hypogastric plexus and pelvic region</td><td>Water · pleasure · desire · creativity</td></tr><tr><td>Solar plexus</td><td>Celiac plexus and upper abdomen</td><td>Fire · power · agency · identity</td></tr><tr><td>Heart</td><td>Stellate ganglion within the framework’s heart association</td><td>Love · grief · receiving · connection</td></tr><tr><td>Throat</td><td>Cervical plexus and neck region</td><td>Air · voice · expression · truth</td></tr><tr><td>Third eye</td><td>Cranial fascia and nerve pathways</td><td>Vision · intuition · perception</td></tr><tr><td>Crown</td><td>Upper cervical fascial region</td><td>Ether · meaning · unity · consciousness</td></tr></tbody></table></div><p>The map offers questions rather than a required sequence: Where do I feel supported? How do I recognize desire and boundaries? What happens when I receive care or speak what matters?</p><a class="button light" href="chakras.html">Explore the seven chakras</a></div></section>
+<section class="section"><div class="text"><p class="eyebrow">Clinical pathways &amp; integration</p><h2>Precision, presence,<br>and room to integrate.</h2><p>The Codex discusses ultrasound-guided work around autonomic structures, stellate ganglion blocks, pelvic and sacral approaches, upper cervical and occipital work, IV therapies, and ketamine-assisted care among the clinical pathways it explores.</p><p>These are subjects within the framework, not a standing menu available at every location. The choice of a procedure depends on medical assessment, evidence, licensing, practitioner training, infrastructure, and informed consent. The clinical pathways below explain specific options and their limits.</p><p>Integration creates room to notice what an experience means in everyday life: rest, reflection, body awareness, relationships, boundaries, and practical support. The intention is care that stays connected to the person’s life beyond a session.</p></div></section>
+<section class="section dark"><div class="text"><p class="eyebrow">The individual body &amp; the collective field</p><h2>Healing within<br>a larger life.</h2><p>Sacred Neurophysiology connects the individual body with Awakening Aphrodite’s wider vision of community, land, creativity, and belonging. Food, shelter, care, relationships, and opportunities to create are part of that vision.</p><p>The Codex describes a living field that is shaped through the people and places participating in it. Each future sanctuary would develop through its local community, ecology, culture, and practitioners.</p><p>The framework emerged through Dr. Mulcahy’s engineering background, emergency and integrative medicine, hands-on nervous-system work, and explorations in somatic, intuitive, spiritual, and embodied arts. It remains a pathway of inquiry: anatomy and energy, science and eros, the known and the unknown.</p><a class="button light" href="kauai.html">Explore the Kauaʻi community vision</a></div></section><section class="practitioner-intro"><figure><img src="images/allison.jpg" alt="Portrait of Dr. Allison Mulcahy" loading="lazy"><figcaption>Dr. Allison Mulcahy</figcaption></figure><div><p class="eyebrow">Medicine &amp; embodied inquiry</p><h2>Clinical care.<br>A whole-person conversation.</h2><p>Allison brings her background in Emergency Medicine and Integrative Medicine to an exploration of the relationships between anatomy, sensation, emotion, and personal meaning.</p><p>The chakra map offers one way to organize that conversation, alongside medical assessment and each person’s own experience.</p><a class="button" href="https://anahita.health" target="_blank" rel="noopener noreferrer">Explore Anahita</a></div></section><section class="section "><div class="text"><p class="eyebrow">A thread within the wider vision</p><h2>Care for the body, within a life.</h2><p class="lead">An inclusive living community can hold rest, relationships, creativity, erotic exploration, practical support, and appropriate clinical care. Support through transitions is one part of that wider vision.</p><p>Sacred Neurophysiology brings Allison’s medical background into conversation with somatic practices and the spiritual and reflective language of the chakras. It is an evolving framework for inquiry and individualized care.</p><p>The intent is to listen to physical symptoms and personal experience without reducing either to the other. A person’s own meaning, preferences, and boundaries matter.</p></div></section><section class="section" id="body-and-energy"><div class="text"><p class="eyebrow">Physical sensation · Inner experience</p><h2>The nervous system<br>as a meeting place.</h2><p class="lead">Sacred Neurophysiology explores the nervous system as a bridge between the physical body and what many traditions call the energetic body.</p><p>Our nervous system carries information between the brain and the rest of the body. It helps us sense the world around us and the changing conditions within us: a heartbeat, the movement of breath, warmth, pressure, tension, or touch.</p><p>Those sensations are also part of our emotional and relational lives. We may notice anticipation in the belly, grief as heaviness in the chest, or uncertainty as a tightening in the throat. Each person’s experience has its own texture and meaning.</p><p>In spiritual and somatic language, people may describe this inner experience as energy: a sense of flow, contraction, openness, vitality, or connection. Sacred Neurophysiology invites these languages into conversation, attending both to the physical processes we can examine and to a person’s felt experience and meaning.</p><p>We explore this connection through an integrative lens, bringing physical anatomy into conversation with spiritual and energetic experience.</p></div></section>
+<section class="section dark"><div class="text"><p class="eyebrow">Listening from within</p><h2>From sensation<br>to relationship.</h2><p>Attention to the body can begin simply: noticing the ground beneath your feet, the ease or effort of your breathing, or where you feel movement and stillness. There is no required sensation and no correct energetic experience.</p><p>Within this framework, the chakras offer prompts for inquiry. What helps me feel supported? Where is there room for pleasure or creativity? Can I recognize my boundaries, receive care, or give voice to what matters?</p><p>The intention is a more curious relationship with the body, with room for clinical care, personal reflection, and spiritual understanding.</p><a class="button light" href="chakras.html">Explore the seven chakras</a></div></section><section class="section dark"><div class="text"><p class="eyebrow">Embodiment &amp; aliveness</p><h2>Sensation, intimacy, and choice.</h2><p>Sexuality, pleasure, desire, and intimacy are legitimate parts of a person’s lived experience. Our approach invites space for these conversations alongside grief, pain, stress, identity, and connection.</p><p>“Erotic awakening” is experiential and spiritual language here, not a promised medical effect. Clinical care does not require erotic practices, and practitioners do not engage in sexual contact with participants.</p><a class="button light" href="eros.html">Read Embodiment &amp; consent</a></div></section><section class="section" id="chakra-care"><div class="text"><p class="eyebrow">Seven chakras · A range of pathways</p><h2>What might care<br>look like?</h2><p>These examples bring the chakra themes into a practical conversation about body regions, somatic experiences, and clinical options. There is no fixed sequence or requirement to receive a treatment at every center.</p><p>The chakra associations are spiritual and experiential. Medical procedures are selected for a person’s symptoms and diagnosis, with their own assessment and consent. Availability is discussed through Anahita.</p></div><div class="chakra-care-list"><details id="care-root" class="chakra-care" open><summary><span class="chakra-dot chakra-0"></span><span>01 · Root<small>Safety · Grounding · Belonging</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Root + Caudal Epidural</h3><p>Ozonated 5% dextrose hydrodissection targeting the sacral, lumbar, pudendal, and femoral nerves.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The pelvis, sacrum, lower back, and lower-body pathways.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Grounding through the feet, gentle movement, supported rest, and attention to practical sources of safety and support.</p></div><div><h3>Clinical discussion</h3><p>Assessment of low-back, leg, or pelvic pain; pelvic-floor physical therapy; targeted sacral or pudendal nerve care. A caudal epidural may be discussed for an appropriate spinal pain condition.</p><a class="care-source" href="https://my.clevelandclinic.org/health/procedures/caudal-epidural-steroid-injection" target="_blank" rel="noopener noreferrer">About caudal epidural injections</a></div></div></div></details><details id="care-sacral" class="chakra-care"><summary><span class="chakra-dot chakra-1"></span><span>02 · Sacral<small>Pleasure · Sensation · Creativity</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Sacral + Hypogastric Plexus &amp; Sciatic</h3><p>Ozonated 5% dextrose hydrodissection targeting the hypogastric, sciatic, pelvic, genitofemoral, and obturator nerves.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The pelvis, pelvic floor, and hypogastric region.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Gentle pelvic movement, sensory awareness, creative practice, and space to explore pleasure, intimacy, or choice at your own pace.</p></div><div><h3>Clinical discussion</h3><p>Pelvic-floor care and evaluation of pelvic nerve pain. A pudendal or hypogastric plexus block may be considered for a diagnosed pelvic pain condition.</p><a class="care-source" href="https://my.clevelandclinic.org/health/treatments/17117-hypogastric-plexus-block" target="_blank" rel="noopener noreferrer">About hypogastric plexus blocks</a></div></div></div></details><details id="care-solar-plexus" class="chakra-care"><summary><span class="chakra-dot chakra-2"></span><span>03 · Solar plexus<small>Agency · Boundaries · Direction</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Solar Plexus + Celiac Plexus</h3><p>Ozonated 5% dextrose hydrodissection targeting the celiac plexus, subcostal nerves, and thoracolumbar fascia.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The upper abdomen and celiac plexus region.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Noticing the breath without forcing it, exploring a clear yes or no, gentle movement, and naming needs and intentions.</p></div><div><h3>Clinical discussion</h3><p>Evaluation of abdominal pain and digestive concerns. Celiac plexus procedures may be discussed for selected severe abdominal pain conditions.</p><a class="care-source" href="https://my.clevelandclinic.org/health/treatments/16853-celiac-plexus-block" target="_blank" rel="noopener noreferrer">About celiac plexus blocks</a></div></div></div></details><details id="care-heart" class="chakra-care"><summary><span class="chakra-dot chakra-3"></span><span>04 · Heart<small>Connection · Grief · Receiving</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Heart + Stellate Ganglion</h3><p>Ozonated 5% dextrose hydrodissection targeting the stellate ganglion and brachial/interscalene plexus.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The chest, upper thorax, and cervicothoracic region.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Comfortable breathing, gentle chest and shoulder movement, grief support, and practices of offering and receiving care.</p></div><div><h3>Clinical discussion</h3><p>Assessment of chest, neck, or upper-limb symptoms and appropriate care. Stellate ganglion block is one pathway for selected sympathetic pain conditions; its use for PTSD requires a separate discussion of the evolving evidence.</p><a class="care-source" href="https://my.clevelandclinic.org/health/treatments/17507-stellate-ganglion-block" target="_blank" rel="noopener noreferrer">About stellate ganglion blocks</a></div></div></div></details><details id="care-throat" class="chakra-care"><summary><span class="chakra-dot chakra-4"></span><span>05 · Throat<small>Voice · Expression · Listening</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Throat + Cervical Plexus</h3><p>Ozonated 5% dextrose hydrodissection targeting the cervical plexus, ansa cervicalis, vagus nerve, and brachial roots.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The neck, cervical region, and structures involved in voice and movement.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Humming, singing, expressive writing, supported neck movement, listening, and practicing boundaries in conversation.</p></div><div><h3>Clinical discussion</h3><p>Evaluation of neck pain, movement, and voice concerns; physical therapy or voice therapy when appropriate. Targeted cervical nerve or fascial work may be discussed after assessment.</p><a class="care-source" href="https://my.clevelandclinic.org/health/treatments/12090-nerve-blocks" target="_blank" rel="noopener noreferrer">About nerve blocks</a></div></div></div></details><details id="care-third-eye" class="chakra-care"><summary><span class="chakra-dot chakra-5"></span><span>06 · Third eye<small>Clarity · Perspective · Intuition</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Third Eye + Occipital &amp; Trigeminal</h3><p>Ozonated 5% dextrose hydrodissection targeting the occipital, suboccipital, trigeminal, and trochlear nerves.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The forehead, head, occipital region, and cranial base.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Quiet attention, journaling, guided reflection, visual rest, and exploring an insight with curiosity and discernment.</p></div><div><h3>Clinical discussion</h3><p>Assessment of headaches and head or neck pain. Occipital nerve blocks may be considered for specific headache or occipital pain diagnoses.</p><a class="care-source" href="https://my.clevelandclinic.org/health/treatments/24934-occipital-nerve-block" target="_blank" rel="noopener noreferrer">About occipital nerve blocks</a></div></div></div></details><details id="care-crown" class="chakra-care"><summary><span class="chakra-dot chakra-6"></span><span>07 · Crown<small>Meaning · Stillness · Connection</small></span></summary><div class="chakra-care-content"><div class="founder-treatment-map"><h3>Clinical Treatment — Crown + C1–C2 &amp; Cranial Fascia</h3><p>Ozonated 5% dextrose hydrodissection targeting C1–C2 and the cranial fascia.</p><p class="care-source">Named pathway in the original Awakening Aphrodite framework. This preserves the founder’s chakra–anatomy map; suitability, evidence, injectate, risks, and availability require an individual clinical discussion.</p></div><p class="chakra-region">Body region · The top of the head, cranial base, and upper cervical region in our reflective map.</p><div class="care-columns"><div><h3>Somatic &amp; integrative ideas</h3><p>Meditation, stillness, time in nature, contemplative practice, and integration of meaningful experiences.</p></div><div><h3>Clinical discussion</h3><p>The founding map associates the crown with C1–C2 and cranial fascia. Clinical care is selected through assessment of the person’s condition, rather than from the chakra association alone.</p><a class="care-source" href="https://my.clevelandclinic.org/health/treatments/24934-occipital-nerve-block" target="_blank" rel="noopener noreferrer">About head and occipital pain care</a></div></div></div></details></div><a class="button" href="https://anahita.health" target="_blank" rel="noopener noreferrer">Explore individual care through Anahita</a></section><section class="section "><div class="text"><p class="eyebrow">Clinical pathways named in the framework</p><h2>Treatments begin with assessment.</h2><p>The clinical framework includes the pathways below. This is an explanation of the framework, not confirmation that every procedure is currently offered or appropriate for every person.</p><div class="treatment-list"><article><h3>Stellate ganglion block</h3><p>A local-anesthetic injection near sympathetic nerves in the neck. It is used in some pain settings and has been studied for PTSD. VA describes the PTSD evidence as inconclusive; possible benefit and serious risks need individual discussion. <a href="https://www.va.gov/HEALTHPARTNERSHIPS/resources/SGBforPTSD_508.pdf" target="_blank" rel="noopener noreferrer">VA patient information</a></p></article><article><h3>Ultrasound-guided nerve &amp; fascial procedures</h3><p>The framework includes perineural and fascial work, hydrodissection, and upper-cervical, occipital, pelvic, and sacral pathways. The exact target, injectate, indication, evidence, risks, and alternatives must be explained for each proposed procedure.</p></article><article><h3>Plexus &amp; regional procedures</h3><p>Celiac and hypogastric plexus work and caudal epidural approaches appear in the founding treatment map. These are distinct medical procedures; spiritual associations do not establish an indication or replace clinical assessment.</p></article><article><h3>Ketamine-based care</h3><p>Ketamine is one possible clinical pathway. Psychiatric use of ketamine is off-label; compounded ketamine products are not FDA-approved. Screening, monitoring, medication review, and follow-up are important parts of any clinical consideration. <a href="https://www.fda.gov/drugs/human-drug-compounding/compounding-risk-alerts" target="_blank" rel="noopener noreferrer">FDA information</a></p></article><article><h3>IV therapies &amp; regenerative medicine</h3><p>The founding vision also references IV therapies, exosomes, and Wharton’s jelly. A named modality is not evidence of benefit or approval. Product-specific regulatory status and evidence need review; FDA states that no exosome products are FDA-approved. <a href="https://www.fda.gov/vaccines-blood-biologics/consumers-biologics/consumer-alert-regenerative-medicine-products-including-stem-cells-and-exosomes" target="_blank" rel="noopener noreferrer">FDA consumer information</a></p></article></div></div></section><section class="section dark"><div class="text"><p class="eyebrow">Chakras &amp; the vertical channel</p><h2>An interpretive map alongside anatomy.</h2><p>We use the seven chakras—root, sacral, solar plexus, heart, throat, third eye, and crown—as a reflective map alongside regions of the body. These associations offer a spiritual and experiential lens.</p><p>The map can offer language for belonging, pleasure, agency, grief, voice, intuition, and meaning. Clinical care begins with each person’s health, needs, and choices.</p><a class="button light" href="chakras.html">Explore the chakra map</a></div></section><section class="section "><div class="text"><p class="eyebrow">Before, during, and afterward</p><h2>A relationship of informed choice.</h2><p>A consultation explores your concerns, health history, goals, and available options. A treatment discussion should identify what is being proposed, what is known and uncertain, potential benefits and harms, alternatives, and the option to decline.</p><p>Somatic reflection, emotional support, and community connection may accompany care when appropriate and chosen. They have their own scope and consent. There is room for each person’s experience to unfold in its own way.</p><a class="button " href="https://awakeningaphrodite.practicebetter.io/#/5eb5c36d2a9c240f40e88969/bookings" target="_blank" rel="noopener noreferrer">View Anahita appointment options</a></div></section>
+</main>
+<section class="aa-support" id="support">
+  <div class="aa-support-inner">
+    <div>
+      <h2>Help this vision<br>take root.</h2>
+      <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. Donations are made through our Omprakash project page.</p>
+      <p>Your support can help develop the community vision, access to care, and the proposed model for sponsored threshold stays.</p>
+      <a class="aa-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate through Omprakash</a>
+    </div>
+    <div>
+      <h2>Stay connected.</h2>
+      <p>Receive writings, community updates, and invitations as Awakening Aphrodite and the Kauaʻi vision unfold.</p>
+      <form class="aa-newsletter" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" data-newsletter="mailchimp" data-status-target="prefooter-newsletter-status">
+        <label for="aa-newsletter-email">Email address</label>
+        <div class="aa-newsletter-row">
+          <input id="aa-newsletter-email" name="EMAIL" type="email" autocomplete="email" required placeholder="Your email address">
+          <button type="submit">Join the newsletter</button>
         </div>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-   			<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-		</button>
-        <div class="nav-content">
-            <a href="index.html" class="brand-title">Awakening Aphrodite</a>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-                <a href="chakras.html">Chakras</a>
-                <a href="sanctuaries.html">Sanctuaries</a>
-                <a href="offerings.html">Offerings</a>
-                <a href="institute.html">Institute</a>
-                <a href="Team.html">Team</a>
-                <a href="co-create.html">Co-Create</a>
-                <a href="technology.html">Tech & AI</a>
-                <a href="connect.html">Connect</a>
-            </div>
+        <div class="visually-hidden" aria-hidden="true">
+          <input type="text" name="b_bcb0db18fb72cebd04235598b_ee0f5e13e1" tabindex="-1" value="">
         </div>
-    </nav>
-
-    <header class="hero fade-in">
-        <h1>Sacred Neurophysiology</h1>
-        <p class="hero-subheadline">A framework exploring the relationship between the nervous system, emotion, trauma, embodiment, sexuality, healing, and consciousness.</p>
-    </header>
-
-    <div class="section-wrapper base-bg fade-in">
-        <section class="text-block">
-            <span class="section-tag">The Nervous System as Portal</span>
-            <h2>The Body Holds Experience</h2>
-            <p>The nervous system shapes far more than physical sensation.</p>
-            <p>It influences how we experience:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>safety</li>
-                    <li>connection</li>
-                    <li>emotion</li>
-                    <li>stress</li>
-                    <li>pleasure</li>
-                    <li>intimacy</li>
-                    <li>creativity</li>
-                    <li>identity</li>
-                    <li>resilience</li>
-                    <li>belonging</li>
-                </ul>
-            </div>
-            
-            <p>Sacred Neurophysiology explores the body as an intelligent system where physiology, memory, emotion, and lived experience are deeply interconnected.</p>
-        </section>
+      </form>
+      <p class="aa-newsletter-note">Signup opens with our newsletter provider to complete your subscription.</p>
+      <p class="aa-newsletter-note" id="prefooter-newsletter-status" role="status" hidden><strong>Thank you!</strong> Please confirm your subscription in the Mailchimp tab.</p>
+      <div class="aa-links">
+        <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+        <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita · Allison’s clinical practice</a>
+      </div>
     </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Science & Embodiment</span>
-            <h2>Bridging Science and Somatic Healing</h2>
-            <p>Sacred Neurophysiology emerged through the integration of:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>emergency medicine</li>
-                    <li>regenerative medicine</li>
-                    <li>integrative medicine</li>
-                    <li>nervous system physiology</li>
-                    <li>somatic healing</li>
-                    <li>trauma work</li>
-                    <li>emotional processing</li>
-                    <li>embodiment practices</li>
-                    <li>consciousness exploration</li>
-                </ul>
-            </div>
-            
-            <p>The framework explores how modern medical understanding and embodied healing practices can inform one another rather than exist separately.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Trauma, Emotion & the Body</span>
-            <h2>Trauma Lives in the Nervous System</h2>
-            <p>Many emotional and survival patterns are not simply cognitive - they are physiological.</p>
-            <p>The body adapts to stress, grief, fear, overwhelm, and relational experiences through the nervous system.</p>
-            <p>Over time, these adaptations can affect:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>breath</li>
-                    <li>emotional regulation</li>
-                    <li>sensation</li>
-                    <li>intimacy</li>
-                    <li>voice</li>
-                    <li>posture</li>
-                    <li>energy</li>
-                    <li>connection</li>
-                    <li>capacity for pleasure and safety</li>
-                </ul>
-            </div>
-            
-            <p>Healing often begins when the body no longer has to remain in protection.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">The Vertical Channel</span>
-            <h2>The Body as an Integrated System</h2>
-            <p>Sacred Neurophysiology explores the relationship between:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>the brain</li>
-                    <li>the heart</li>
-                    <li>the gut</li>
-                    <li>the pelvis</li>
-                    <li>the breath</li>
-                    <li>the fascia</li>
-                    <li>the autonomic nervous system</li>
-                </ul>
-            </div>
-            
-            <p>The framework also draws inspiration from energetic and somatic traditions that view the body as a vertical channel connecting emotion, instinct, expression, intuition, and consciousness.</p>
-            <p>This work does not separate the physical from the emotional or the emotional from the spiritual.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Clinical & Somatic Pathways</span>
-            <h2>A Whole-System Approach</h2>
-            <p>Depending on setting, practitioner background, and legal context, Sacred Neurophysiology may integrate:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>nervous system regulation</li>
-                    <li>somatic healing</li>
-                    <li>regenerative medicine</li>
-                    <li>fascia-focused therapies</li>
-                    <li>breathwork</li>
-                    <li>emotional processing</li>
-                    <li>ritual and embodiment practices</li>
-                    <li>ketamine-assisted therapy (where legal)</li>
-                    <li>community and relational healing</li>
-                </ul>
-            </div>
-            
-            <p>All work is intended to be trauma-informed, consent-based, and grounded in ethical practice.</p>
-            <a href="offerings.html" class="btn">Learn About Offerings</a>
-        </section>
-    </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <span class="section-tag">Healing Through Coherence</span>
-            <h2>Returning to Connection</h2>
-            <p>At its core, Sacred Neurophysiology explores what happens when the body experiences greater coherence.</p>
-            <p>People often describe:</p>
-            
-            <div class="list-container">
-                <ul>
-                    <li>deeper presence</li>
-                    <li>emotional release</li>
-                    <li>increased clarity</li>
-                    <li>restored sensation</li>
-                    <li>greater self-trust</li>
-                    <li>renewed vitality</li>
-                    <li>a stronger sense of connection to themselves and others</li>
-                </ul>
-            </div>
-            
-            <p>Rather than forcing transformation, the work supports the body's innate capacity to reorganize, regulate, and heal.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper dark-bg">
-        <section class="text-block" style="padding: 2rem 0;">
-            <p style="font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; margin-bottom: 2rem;">
-                "The nervous system is not only a survival system. It is also a system for connection, creativity, intimacy, feeling, expression, and aliveness."
-            </p>
-            <a href="chakras.html" class="btn">Explore the Chakras</a>
-        </section>
-    </div>
-
-    <footer>
-                <div class="footer-social">
-            <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener" aria-label="Substack">
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-        </div>
-<div class="footer-nav">
-            <a href="about.html">About</a>
-            <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-            <a href="chakras.html">Chakras</a>
-            <a href="sanctuaries.html">Sanctuaries</a>
-            <a href="offerings.html">Offerings</a>
-            <a href="institute.html">Institute</a>
-            <a href="Team.html">Team</a>
-            <a href="co-create.html">Co-Create</a>
-            <a href="technology.html">Tech & AI</a>
-            <a href="connect.html">Connect</a>
-        </div>
-        <p>Awakening Aphrodite. Exploring embodied healing, nervous system restoration, and community-centered transformation.</p>
-        <p>&copy; 2026 Awakening Aphrodite. All Rights Reserved.</p>
-    </footer>
-	<script>
-		  const menuBtn = document.querySelector('.menu-toggle');
-		  const navContentBox = document.querySelector('.nav-content');
-
-		  if (menuBtn && navContentBox) {
-		    menuBtn.addEventListener('click', () => {
- 		     // Toggle the slide-down navigation view active
- 		     navContentBox.classList.toggle('active');
- 		   });
- 		 }
-	</script>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">Our vision</a>
+    <a href="kauai.html">Kauaʻi pilot</a>
+    <a href="sanctuaries.html">Sanctuaries</a>
+    <a href="offerings.html">Care &amp; offerings</a>
+    <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
+    <a href="chakras.html">The chakras</a>
+    <a href="eros.html">Embodiment &amp; consent</a>
+    <a href="institute.html">Institute</a>
+    <a href="technology.html">Technology &amp; AI</a>
+    <a href="team.html">Our people</a>
+    <a href="kit.html">Equipment fund</a>
+    <a href="co-create.html">Co-create</a>
+    <a href="connect.html">Connect</a>
+  </div>
+  <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. The Kauaʻi sanctuary and Institute are in development. Concept imagery depicts an imagined future.</p>
+  <p>© 2026 Awakening Aphrodite · <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a></p>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>

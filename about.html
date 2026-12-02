@@ -1,377 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Awakening Aphrodite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #fafafa;
-            --bg-alt: #eeeeee;
-            --bg-dark: #333333;
-            --text-dark: #1a1a1a;
-            --text-muted: #666666;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --border-color: #eaeaea;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-base); color: var(--text-dark); font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; }
-        h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
-        a { color: var(--text-dark); text-decoration: none; transition: opacity 0.3s ease; }
-        a:hover { opacity: 0.6; }
-
-        /* Navigation */
-
-        	nav { 
-        	position: fixed; top: 0; width: 100%; padding: 1rem 5%; 
-        	display: flex; flex-direction: row; align-items: center; 
-        	z-index: 100; background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(10px); 
-        	border-bottom: 1px solid var(--border-color); 
-        	}
- 
-         .logo { 
-            margin-right: 2rem; 
-            flex-shrink: 0; 
-            display: flex;
-            align-items: center;
-        }
-       	
-        .logo a { transition: opacity 0.3s ease; display: inline-block; }
-        
-        .logo img { 
-            max-height: 90px; 
-            width: auto; 
-            display: block; 
-        }
-
-        .nav-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-       .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            line-height: 1.3;
-            margin-bottom: 1.3rem;
-            color: var(--text-dark);
-            display: inline-block;
-        }
-
-        .nav-links { 
-            display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem; 
-            font-size: 0.85rem; letter-spacing: 1px; 
-            line-height: 1;
-        }
-        
-         /* Hero Layout */
-        .hero {
-            min-height: 60vh; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 12rem 5% 4rem 5%;
-            background-color: var(--bg-alt);
-            border-bottom: 1px solid #ddd;
-        }
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 2px; margin-bottom: 1.5rem; }
-        .hero-subheadline { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 400; letter-spacing: 1px; color: var(--text-muted); max-width: 850px; line-height: 1.6; }
-        
-        .section-wrapper { width: 100%; padding: 6rem 5%; }
-        .alt-bg { background-color: var(--bg-alt); }
-        .dark-bg { background-color: var(--bg-dark); color: #fff; text-align: center; }
-        .dark-bg .text-block h2 { color: #fff; }
-        .dark-bg .text-block p { color: #ccc; }
-                
-        .text-block { max-width: 900px; margin: 0 auto; text-align: center; }
-        .text-block h2 { font-size: 2.2rem; margin-bottom: 1.5rem; letter-spacing: 1px; }
-        .text-block p { font-size: 1.15rem; margin-bottom: 1.5rem; font-weight: 300; }
-             .text-block .accent-line { font-family: var(--font-serif); font-style: italic; font-size: 1.6rem; color: var(--text-dark); margin-top: 2rem; }
-   
-        .list-container { text-align: left; max-width: 600px; margin: 2rem auto; }
-        .list-container li { margin-bottom: 1rem; font-size: 1.1rem; }
-        .btn { display: inline-block; margin-top: 2rem; padding: 1.2rem 3.5rem; background: var(--text-dark); color: #fff !important; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-        .dark-bg .btn { background: #fff; color: var(--text-dark) !important; }
-
-        footer { padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border-color); background-color: var(--bg-base); }
-        .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
-        .footer-nav a { font-size: 0.9rem; color: var(--text-dark); letter-spacing: 1px; }
-        footer p { font-size: 0.9rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem auto; }
-        @media (max-width: 900px) { .nav-links { display: none; } }
-                @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-in { animation: fadeIn 1.2s ease-out forwards; }
-		/* --- Desktop Reset / Defaults --- */
-		.menu-toggle {
-		    display: none; /* Hidden entirely on standard screens */
- 		   flex-direction: column;
- 		   justify-content: space-between;
- 		   width: 28px;
- 		   height: 20px;
- 		   background: transparent;
- 		   border: none;
- 		   cursor: pointer;
- 		   padding: 0;
- 		   z-index: 1001;
-		}
-
-		.hamburger-bar {
-  		  width: 100%;
-		    height: 2px;
- 		   background-color: #111111; /* Standard dark charcoal text match */
- 		   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-		}
-
-		/* --- Mobile Breakpoint Optimization --- */
-		@media (max-width: 768px) {
- 		   /* 1. Ensure the main navigation bar has a solid background and clear height */
- 		   nav.fade-in {
- 		       position: relative !important;
-  		      display: flex !important;
-  		      align-items: center !important;
-  		      justify-content: space-between !important;
-  		      padding: 15px 20px !important;
-   		     background-color: #ffffff !important;
-  		      height: 70px !important; /* Forces a standard clear boundary */
-   		     box-sizing: border-box !important;
-  		  }
-
- 		   /* 2. Position the toggle cleanly on the right inside that header space */
- 		   .menu-toggle {
- 		       display: flex !important;
- 		       position: static !important; /* Removes absolute positioning conflicts */
- 		       margin-left: auto !important;
-		    }
-
-		    /* 3. Re-align your logo inside the mobile bar */
- 		   .logo {
- 		       max-height: 45px !important;
- 		       display: flex !important;
- 		       align-items: center !important;
- 		   }
-    
- 		   .logo img {
- 		       height: 40px !important;
- 		       width: auto !important;
- 		   }
-
- 		   /* 4. Transform the menu drop-down overlay to sit perfectly below the 70px header */
- 		   .nav-content {
- 		       display: none; 
- 		       position: absolute !important;
- 		       top: 70px !important; 
- 		       left: 0 !important;
-		        width: 100% !important;
-        		background-color: #ffffff !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      /* Increased bottom padding from 30px to 50px for a cleaner frame */
-  		      padding: 20px 0 50px 0 !important; 
-   		     /* Deepened the shadow slightly to cleanly mask background text */
-  		      box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12) !important; 
-  		      z-index: 1000 !important;
-  		      box-sizing: border-box !important;
- 		   }
-
-		    /* When the mobile menu is open */
- 		   .nav-content.active {
- 		       display: flex !important;
- 		   }
-
- 		   /* Clean text title inside the menu dropdown */
-  		  .brand-title {
-  		      font-size: 1.3rem !important;
-   		     letter-spacing: 2px !important;
-  		      margin-bottom: 20px !important;
-   		     text-align: center !important;
-   		     width: 100% !important;
-  		  }
-
-  		  /* Clear vertical stack formatting for link items */
- 		   .nav-links {
-  		      display: flex !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      width: 100% !important;
-   		     gap: 18px !important;
-   		     margin: 0 !important;
-  		      padding: 0 !important;
- 		   }
-
-		    .nav-links a {
-  		      font-size: 1.1rem !important;
-  		      width: 100% !important;
-  		      text-align: center !important;
-   		     padding: 5px 0 !important;
-  		  }
-
- 		   /* 5. FIX: Ensure your page's Hero content section doesn't slide under the navbar */
- 		   header.hero {
- 		       margin-top: 20px !important; /* Adds a safety margin below the nav bar */
- 		       padding-top: 10px !important;
- 		   }
-		}
-    
-        /* Footer Social Icons */
-        .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
-        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); color: var(--text-muted); transition: all 0.3s ease; }
-        .footer-social a:hover { opacity: 1; border-color: var(--text-dark); color: var(--text-dark); }
-        .footer-social svg { width: 18px; height: 18px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Vision | Awakening Aphrodite</title>
+  <meta name="description" content="Explore Awakening Aphrodite’s vision for an inclusive living community uniting integrative medicine, somatic embodiment, erotic intelligence, belonging, and regenerative stewardship.">
+  <meta name="theme-color" content="#503544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/logo.png">
 </head>
 <body>
-
-    <nav class="fade-in">
-        <div class="logo"><a href="index.html"><img src="images/logo.png" alt="Logo"></a></div>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-   			<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-		</button>
-        <div class="nav-content">
-            <a href="index.html" class="brand-title">Awakening Aphrodite</a>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-                <a href="chakras.html">Chakras</a>
-                <a href="sanctuaries.html">Sanctuaries</a>
-                <a href="offerings.html">Offerings</a>
-                <a href="institute.html">Institute</a>
-                <a href="team.html">Team</a>
-                <a href="co-create.html">Co-Create</a>
-                <a href="technology.html">Tech & AI</a>
-                <a href="connect.html">Connect</a>
-            </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/logo.png" alt="Awakening Aphrodite emblem" width="120" height="120">
+    <span>Awakening Aphrodite<small>HEALING · BELONGING · ALIVENESS</small></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="about.html" aria-current="page">Vision</a>
+      <a href="kauai.html">Kauaʻi pilot</a>
+      <a href="eros.html">Embodiment &amp; consent</a>
+      <a href="chakras.html">The chakras</a>
+      <a href="offerings.html">Care &amp; offerings</a>
+      <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita</a>
+      <a href="co-create.html">Co-create</a>
+      <a class="aa-nav-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero"><div><p class="eyebrow">Our vision</p><h1>Healing.<br>Belonging.<br><em>Aliveness.</em></h1></div><div><p>Our vision is an inclusive living community where medicine, embodiment, erotic intelligence, creativity, belonging, and shared life can meet. It includes support through life transitions alongside care, learning, creation, and everyday community life.</p></div></section><figure class="editorial-image"><img src="images/creative-commons.jpg" alt="Concept of shared dining, a music studio, movement space, and gardens" loading="lazy"><figcaption>AI-created concept · A shared life of care, food, creativity, and connection.</figcaption></figure><section class="section "><div class="text"><p class="eyebrow">A living ecosystem</p><h2>The whole of us belongs here.</h2><p>Awakening Aphrodite brings together clinical inquiry, somatic practices, emotional truth, erotic intelligence, spiritual exploration, and community care. Our intention is to make space for the complexity of being human.</p><p>We use erotic intelligence to describe a relationship with life force, sensation, desire, creativity, and choice. Participation never requires sexual contact, touch, disclosure, or any particular belief.</p></div></section><section class="section dark mutual-flourishing" id="mutual-flourishing"><div class="text"><p class="eyebrow">A guiding question · Sovereignty &amp; belonging</p><h2>How do we create communities in which the collective supports the sovereignty and flourishing of every individual, and each individual's flourishing enriches the collective?</h2><p class="lead">A field where being held creates more room to be yourself—and where your aliveness can nourish the life around you.</p><p>We envision belonging that supports each person’s freedom to choose, rest, create, set boundaries, and follow what is theirs to bring. Shared care can make space for individual paths, while each person’s gifts, perspectives, and growth can enrich the community.</p><p>Sacred reciprocity invites contribution through consent, relationship, and the different capacities people bring. Receiving support through a threshold need not depend on being ready to contribute immediately. The intention is for care, sovereignty, and mutual flourishing to grow together.</p></div></section><section class="section dark"><div class="text"><p class="eyebrow">Feminine-led, open to all</p><h2>An intelligence of relationship.</h2><p>For us, the feminine describes qualities available to all people: intuition, receptivity, emotional awareness, creativity, and care. These qualities can coexist with clear structures, scientific inquiry, and accountability.</p><p>We welcome all genders, sexual orientations, backgrounds, and forms of family.</p></div></section><section class="section "><div class="text"><p class="eyebrow">From vision to practice</p><h2>Start in one place. Learn together.</h2><p>The proposed Kauaʻi pilot is the first physical expression of this wider vision. We hope to learn what supports belonging, accessible care, ecological resilience, and sustainable shared life before considering future places.</p><p>Future communities would emerge through their own local relationships, culture, geography, and needs.</p><a class="button " href="kauai.html">Our first proposed pilot</a></div></section><section class="section"><p class="eyebrow">The foundations</p><h2>A more integrated way of caring.</h2><div class="detail-grid"><article><h3>Body &amp; emotional truth</h3><p>Make room for sensation, emotional experience, boundaries, pleasure, and the stories people carry.</p></article><article><h3>Relationship &amp; reciprocity</h3><p>Explore community care and contribution models that honor both people seeking support and those offering it.</p></article><article><h3>Land &amp; stewardship</h3><p>Explore commons-based stewardship, regenerative gardens, and ways to protect places of care over time.</p></article><article><h3>Shared learning</h3><p>Bring practitioners, researchers, creatives, and technologists into dialogue while allowing uncertainty and different perspectives.</p></article></div></section><section class="section "><div class="text"><p class="eyebrow">The current focus</p><h2>An inclusive community,<br>with many ways to belong.</h2><p>Awakening Aphrodite brings medicine, embodiment, erotic intelligence, feminine intelligence, and community into relationship. The living community puts those values into practice through healing, creativity, relationship, pleasure, learning, and stewardship. Supported threshold stays are one expression of that broader vision.</p><p>Sensuality, pleasure, intimacy, and creative life force have a place in this vision. People can explore these experiences at their own pace, with clear choices and the freedom to decline any practice.</p><a class="button " href="chakras.html">The chakras</a><a class="button light" href="eros.html">Explore Embodiment &amp; consent</a></div></section><section class="closing"><p class="eyebrow">An invitation</p><h2>There is room for<br>what you bring.</h2><p>Help shape a future where care, creativity, and belonging are part of everyday life.</p><a class="button " href="co-create.html">Find your way in</a><a class="button light" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Support the work</a></section><section class="founding-band" id="foundational-vision">
+  <div class="text">
+    <p class="eyebrow">Foundational roots</p>
+    <h2>A living ecosystem of healing.</h2>
+    <p>Awakening Aphrodite began with a simple recognition: modern healing systems often fragment the body, mind, emotions, sexuality, community, and the living earth. Our movement explores what becomes possible when those threads are woven back together.</p>
+    <p>We honor the intelligence of the body and the nervous system—bringing modern medical science and traditional somatic lineages into conversation through:</p>
+    <ul class="pill-list">
+      <li>Nervous system regulation</li>
+      <li>Somatic awareness &amp; emotional processing</li>
+      <li>Integrative &amp; regenerative medicine</li>
+      <li>Sacred neurophysiology</li>
+      <li>Erotic embodiment &amp; clear consent</li>
+      <li>Ritual, art &amp; community belonging</li>
+      <li>Land stewardship &amp; living soil</li>
+      <li>Consciousness &amp; shared inquiry</li>
+    </ul>
+    <p>Healing happens in relationship—when people feel safe enough to rest, tell the truth, experience pleasure, and remember their connection to themselves, one another, and the natural world.</p>
+    <div class="actions">
+      <a class="button" href="sacred-neurophysiology.html">Explore Sacred Neurophysiology</a>
+      <a class="button light" href="sanctuaries.html">Explore Sanctuaries</a>
+      <a class="button light" href="chakras.html">Explore The Chakras</a>
+    </div>
+  </div>
+</section><section class="transmission-logos" aria-label="Awakening Aphrodite and Anahita"><div class="transmission-heading"><p class="eyebrow">The symbols that hold the intention</p><p>Held within this work as visual transmissions: an invitation to pause, feel, and meet the intention carried by each symbol.</p></div><div class="transmission-grid"><a href="index.html" class="transmission-mark"><img src="images/awakening-aphrodite-full.png" alt="Awakening Aphrodite complete sacred geometry and tree of life logo" width="1024" height="1536"><span>Awakening Aphrodite</span><small>A global movement · A living field</small></a><a href="https://anahita.health" class="transmission-mark" target="_blank" rel="noopener noreferrer"><img src="images/anahita-logo.jpg" alt="Anahita complete logo with sacred geometry, sea turtle, sun, waves and tropical plants" width="1280" height="1280"><span>Anahita</span><small>Explore Sacred Neurophysiology</small></a></div></section><section class="dignity-field" id="dignity-sovereignty"><p class="eyebrow">A living question at the heart of Awakening Aphrodite</p><h2>How can a healing community honor lineage, expertise, consent, boundaries, and accountability while recognizing the inherent dignity and sovereignty of every person?</h2><div class="dignity-copy"><p>Our intention is to create a field where people can receive care, share their gifts, and belong while retaining their own discernment and choice. Where lineage is acknowledged with gratitude and its teachings shared with appropriate permission. Where expertise carries responsibility, and leadership remains open to questions, feedback, and repair.</p><p>Consent is ongoing, specific, and freely given. Each person may decline, pause, change their mind, or leave a practice without losing their dignity or being shamed. Belonging does not require participation in every ceremony, agreement with every belief, or access to another person’s body, time, or gifts.</p><p>Sovereignty lives alongside responsibility: we honor our own boundaries and those of others, recognize differences in power, and remain accountable for our impact. When harm occurs, the community needs clear ways to raise concerns, receive support, and seek meaningful repair.</p><p class="dignity-invitation">The invitation is to build a community where being held strengthens our freedom—and our freedom deepens our capacity to care for one another.</p></div></section>
+</main>
+<section class="aa-support" id="support">
+  <div class="aa-support-inner">
+    <div>
+      <h2>Help this vision<br>take root.</h2>
+      <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. Donations are made through our Omprakash project page.</p>
+      <p>Your support can help develop the community vision, access to care, and the proposed model for sponsored threshold stays.</p>
+      <a class="aa-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate through Omprakash</a>
+    </div>
+    <div>
+      <h2>Stay connected.</h2>
+      <p>Receive writings, community updates, and invitations as Awakening Aphrodite and the Kauaʻi vision unfold.</p>
+      <form class="aa-newsletter" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" data-newsletter="mailchimp" data-status-target="prefooter-newsletter-status">
+        <label for="aa-newsletter-email">Email address</label>
+        <div class="aa-newsletter-row">
+          <input id="aa-newsletter-email" name="EMAIL" type="email" autocomplete="email" required placeholder="Your email address">
+          <button type="submit">Join the newsletter</button>
         </div>
-    </nav>
-
-    <header class="hero fade-in">
-        <h1>About Awakening Aphrodite</h1>
-        <p class="hero-subheadline">A global movement exploring embodied healing, sacred neurophysiology, emotional truth, erotic intelligence, community, and feminine-led transformation.</p>
-    </header>
-
-    <div class="section-wrapper fade-in">
-        <section class="text-block">
-            <h2>A Living Ecosystem of Healing</h2>
-            <p>Awakening Aphrodite is an emerging ecosystem of practitioners, visionaries, healers, researchers, creatives, and communities exploring a more embodied approach to healing and human flourishing.</p>
-            <p>At the heart of the movement is a simple idea: </p>
-            <p class="accent-line">Healing deepens when the body, nervous system, emotions, relationships, sexuality, land, and spirit are no longer treated as separate.</p>
-            <p>We are exploring what becomes possible when modern medicine, somatic healing, regenerative therapies, consciousness work, community care, and feminine intelligence are woven together into a new model of healing.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <h2>Feminine Intelligence</h2>
-            <p>In Awakening Aphrodite, the feminine is not understood as gender. It is an intelligence present in all people connected to intuition, relationality, creativity, embodiment, emotional truth, sensuality, collaboration, and emergence.</p>
-            <p>We believe the future of healing requires balancing structure with intuition, science with feeling, and innovation with humanity.</p>
-            <p style="font-size: 0.9rem; margin-top: 2rem;">This movement welcomes all genders, identities, orientations, and backgrounds.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper">
-    <section class="text-block">
-        <h2>The Body Remembers</h2>
-        <p>The body carries far more than symptoms. It carries memory, emotion, adaptation, trauma, pleasure, resilience, instinct, and wisdom.</p>
-        
-        <div class="list-container">
-            <h3 style="margin-bottom: 1.5rem; font-family: var(--font-sans); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Exploring healing through:</h3>
-            <ul>
-                <li>Nervous system regulation</li>
-                <li>Somatic awareness</li>
-                <li>Emotional processing</li>
-                <li>Regenerative medicine</li>
-                <li>Sacred neurophysiology</li>
-                <li>Erotic embodiment</li>
-                <li>Ritual and community</li>
-                <li>Connection with land and nature</li>
-            </ul>
+        <div class="visually-hidden" aria-hidden="true">
+          <input type="text" name="b_bcb0db18fb72cebd04235598b_ee0f5e13e1" tabindex="-1" value="">
         </div>
-
-        <p class="accent-line">We believe healing becomes more sustainable when people feel safe enough to reconnect with themselves fully.</p>
-    </section>
+      </form>
+      <p class="aa-newsletter-note">Signup opens with our newsletter provider to complete your subscription.</p>
+      <p class="aa-newsletter-note" id="prefooter-newsletter-status" role="status" hidden><strong>Thank you!</strong> Please confirm your subscription in the Mailchimp tab.</p>
+      <div class="aa-links">
+        <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+        <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita · Allison’s clinical practice</a>
+      </div>
     </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <h2>Future Sanctuaries</h2>
-            <p>We envision a network of sanctuaries emerging around the world. Each sanctuary will be shaped by its land, local culture, ecology, elemental identity, practitioners, and community needs.</p>
-            <p>Rather than replicating a single model, each sanctuary will evolve uniquely through relationship with place.</p>
-            <p style="font-size: 0.9rem; margin-top: 2rem;">No sanctuaries are currently open. The project is currently in an early development and visioning phase.</p>
-            <a href="sanctuaries.html" class="btn">Explore Sanctuaries</a>
-        </section>
-    </div>
-
-    <div class="section-wrapper">
-        <section class="text-block">
-            <h2>Healing Through Community</h2>
-            <p>Awakening Aphrodite is being designed as a hybrid nonprofit and for-profit ecosystem intended to protect healing land, support accessibility, train practitioners, foster research and innovation, create sustainable healing spaces, and support people across diverse economic realities.</p>
-            <p>We believe healing is relational, and that community itself can become medicine.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper alt-bg">
-        <section class="text-block">
-            <h2>A More Embodied Future</h2>
-            <p>We envision a future where healing is more human, nervous systems are understood with greater depth, and pleasure and emotional truth are no longer exiled from medicine.</p>
-            <div class="list-container">
-                <ul>
-                    <li>Land is protected and stewarded collectively</li>
-                    <li>Technology supports embodiment rather than disconnection</li>
-                    <li>People feel more connected to themselves, one another, and the living world</li>
-                </ul>
-            </div>
-            <p style="font-size: 1rem; margin-top: 2rem; font-style: italic;">Awakening Aphrodite is one small contribution toward that future.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper dark-bg">
-        <section class="text-block">
-          <section class="text-block" style="padding: 2rem 0;">
-      
-            <p style="font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; margin-bottom: 10;">The movement is still emerging. And yet, for many people, something already feels familiar here as though the body remembers a different way of living, healing, and belonging.</p>
-            <a href="sacred-neurophysiology.html" class="btn">Explore Sacred Neurophysiology</a>
-        </section>
-    </div>
-
-    <footer>
-                <div class="footer-social">
-            <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener" aria-label="Substack">
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-        </div>
-<div class="footer-nav">
-            <a href="about.html">About</a>
-            <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-            <a href="chakras.html">Chakras</a>
-            <a href="sanctuaries.html">Sanctuaries</a>
-            <a href="offerings.html">Offerings</a>
-            <a href="institute.html">Institute</a>
-            <a href="team.html">Team</a>
-            <a href="co-create.html">Co-Create</a>
-            <a href="technology.html">Tech & AI</a>
-            <a href="connect.html">Connect</a>
-        </div>
-        <p>Awakening Aphrodite. Exploring embodied healing, nervous system restoration, and community-centered transformation.</p>
-        <p>&copy; 2026 Awakening Aphrodite. All Rights Reserved.</p>
-    </footer>
-	<script>
-		  const menuBtn = document.querySelector('.menu-toggle');
-		  const navContentBox = document.querySelector('.nav-content');
-
-		  if (menuBtn && navContentBox) {
-		    menuBtn.addEventListener('click', () => {
- 		     // Toggle the slide-down navigation view active
- 		     navContentBox.classList.toggle('active');
- 		   });
- 		 }
-	</script>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">Our vision</a>
+    <a href="kauai.html">Kauaʻi pilot</a>
+    <a href="sanctuaries.html">Sanctuaries</a>
+    <a href="offerings.html">Care &amp; offerings</a>
+    <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
+    <a href="chakras.html">The chakras</a>
+    <a href="eros.html">Embodiment &amp; consent</a>
+    <a href="institute.html">Institute</a>
+    <a href="technology.html">Technology &amp; AI</a>
+    <a href="team.html">Our people</a>
+    <a href="kit.html">Equipment fund</a>
+    <a href="co-create.html">Co-create</a>
+    <a href="connect.html">Connect</a>
+  </div>
+  <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. The Kauaʻi sanctuary and Institute are in development. Concept imagery depicts an imagined future.</p>
+  <p>© 2026 Awakening Aphrodite · <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a></p>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>

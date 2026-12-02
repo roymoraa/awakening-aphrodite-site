@@ -1,475 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connect | Awakening Aphrodite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #fafafa;
-            --bg-alt: #eeeeee;
-            --bg-dark: #333333;
-            --text-dark: #1a1a1a;
-            --text-muted: #666666;
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --border-color: #eaeaea;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
-        a { color: var(--text-dark); text-decoration: none; transition: opacity 0.3s ease; }
-        a:hover { opacity: 0.6; }
-
-        /* Navigation: Perfectly Balanced Header matching index.html layout */
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 1rem 5%;
-            display: flex; flex-direction: row; align-items: center;
-            z-index: 100; background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .logo { 
-            margin-right: 2rem; 
-            flex-shrink: 0; 
-            display: flex;
-            align-items: center;
-        }
-
-        .logo a { transition: opacity 0.3s ease; display: inline-block; }
-        
-        .logo img { 
-            max-height: 90px; 
-            width: auto; 
-            display: block; 
-        }
-
-        .nav-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            line-height: 1.3;
-            margin-bottom: 1.3rem;
-            color: var(--text-dark);
-            display: inline-block;
-        }
-
-        .nav-links { 
-            display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.5rem; 
-            font-size: 0.85rem; letter-spacing: 1px; 
-            line-height: 1;
-        }
-
-        /* Hero Layout */
-        .hero {
-            min-height: 60vh; display: flex; flex-direction: column; justify-content: center;
-            align-items: center; text-align: center; padding: 12rem 5% 4rem 5%;
-            background-color: var(--bg-alt);
-            border-bottom: 1px solid #ddd;
-        }
-
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 2px; margin-bottom: 1.5rem; }
-        .hero-subheadline { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 400; letter-spacing: 1px; color: var(--text-muted); max-width: 850px; line-height: 1.6; }
-
-        /* Full Width Wrapper for backgrounds */
-        .section-wrapper { width: 100%; padding: 6rem 5%; }
-        .section-wrapper.base-bg { background-color: var(--bg-base); }
-        .section-wrapper.alt-bg { background-color: var(--bg-alt); }
-        .section-wrapper.dark-bg { background-color: var(--bg-dark); color: #fff; }
-
-        .text-block { max-width: 950px; margin: 0 auto; text-align: center; }
-        .text-block h2 { font-size: 2.2rem; margin-bottom: 1.5rem; letter-spacing: 1px; }
-        .text-block p { font-size: 1.15rem; margin-bottom: 1.5rem; font-weight: 300; }
-        
-        .dark-bg .text-block h2 { color: #fff; }
-        .dark-bg .text-block p { color: #ccc; }
-        
-        /* Section Tags */
-        .section-tag { font-family: var(--font-sans); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; display: block; text-align: center; }
-        .dark-bg .section-tag { color: #aaa; }
-
-        /* Forms Layout */
-        .contact-form, .newsletter-form {
-            max-width: 550px;
-            margin: 3rem auto 0 auto;
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .form-group label {
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-        }
-        .contact-form input, .contact-form textarea, .newsletter-form input {
-            padding: 1rem 0;
-            width: 100%;
-            border: none;
-            border-bottom: 1px solid #ccc;
-            background: transparent;
-            font-family: var(--font-sans);
-            font-size: 1rem;
-            outline: none;
-            color: var(--text-dark);
-        }
-        .contact-form textarea {
-            resize: none;
-            height: 120px;
-        }
-        .contact-form input:focus, .contact-form textarea:focus, .newsletter-form input:focus {
-            border-bottom-color: var(--text-dark);
-        }
-
-        .btn {
-            display: inline-block; margin-top: 1.5rem; padding: 1.2rem 3.5rem; background: var(--text-dark);
-            color: #fff !important; font-family: var(--font-sans); letter-spacing: 1px; transition: opacity 0.3s ease;
-            text-transform: uppercase; font-size: 0.85rem; border: none; cursor: pointer; text-align: center;
-        }
-        .btn:hover { opacity: 0.8; }
-        
-        .dark-bg .btn { background: #fff; color: var(--text-dark) !important; }
-
-        .email-link {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            display: inline-block;
-            margin-top: 2rem;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 2px;
-        }
-        .email-link:hover {
-            border-bottom-color: var(--text-dark);
-            opacity: 1;
-        }
-
-        footer { padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border-color); background-color: var(--bg-base); }
-        .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
-        .footer-nav a { font-size: 0.9rem; color: var(--text-dark); letter-spacing: 1px; }
-        footer p { font-size: 0.9rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem auto; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-in { animation: fadeIn 1.2s ease-out forwards; }
-		/* --- Desktop Reset / Defaults --- */
-		.menu-toggle {
-		    display: none; /* Hidden entirely on standard screens */
- 		   flex-direction: column;
- 		   justify-content: space-between;
- 		   width: 28px;
- 		   height: 20px;
- 		   background: transparent;
- 		   border: none;
- 		   cursor: pointer;
- 		   padding: 0;
- 		   z-index: 1001;
-		}
-
-		.hamburger-bar {
-  		  width: 100%;
-		    height: 2px;
- 		   background-color: #111111; /* Standard dark charcoal text match */
- 		   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-		}
-
-		/* --- Mobile Breakpoint Optimization --- */
-		@media (max-width: 768px) {
- 		   /* 1. Ensure the main navigation bar has a solid background and clear height */
- 		   nav.fade-in {
- 		       position: relative !important;
-  		      display: flex !important;
-  		      align-items: center !important;
-  		      justify-content: space-between !important;
-  		      padding: 15px 20px !important;
-   		     background-color: #ffffff !important;
-  		      height: 70px !important; /* Forces a standard clear boundary */
-   		     box-sizing: border-box !important;
-  		  }
-
- 		   /* 2. Position the toggle cleanly on the right inside that header space */
- 		   .menu-toggle {
- 		       display: flex !important;
- 		       position: static !important; /* Removes absolute positioning conflicts */
- 		       margin-left: auto !important;
-		    }
-
-		    /* 3. Re-align your logo inside the mobile bar */
- 		   .logo {
- 		       max-height: 45px !important;
- 		       display: flex !important;
- 		       align-items: center !important;
- 		   }
-    
- 		   .logo img {
- 		       height: 40px !important;
- 		       width: auto !important;
- 		   }
-
- 		   /* 4. Transform the menu drop-down overlay to sit perfectly below the 70px header */
- 		   .nav-content {
- 		       display: none; 
- 		       position: absolute !important;
- 		       top: 70px !important; 
- 		       left: 0 !important;
-		        width: 100% !important;
-        		background-color: #ffffff !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      /* Increased bottom padding from 30px to 50px for a cleaner frame */
-  		      padding: 20px 0 50px 0 !important; 
-   		     /* Deepened the shadow slightly to cleanly mask background text */
-  		      box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12) !important; 
-  		      z-index: 1000 !important;
-  		      box-sizing: border-box !important;
- 		   }
-
-		    /* When the mobile menu is open */
- 		   .nav-content.active {
- 		       display: flex !important;
- 		   }
-
- 		   /* Clean text title inside the menu dropdown */
-  		  .brand-title {
-  		      font-size: 1.3rem !important;
-   		     letter-spacing: 2px !important;
-  		      margin-bottom: 20px !important;
-   		     text-align: center !important;
-   		     width: 100% !important;
-  		  }
-
-  		  /* Clear vertical stack formatting for link items */
- 		   .nav-links {
-  		      display: flex !important;
-  		      flex-direction: column !important;
-  		      align-items: center !important;
-  		      width: 100% !important;
-   		     gap: 18px !important;
-   		     margin: 0 !important;
-  		      padding: 0 !important;
- 		   }
-
-		    .nav-links a {
-  		      font-size: 1.1rem !important;
-  		      width: 100% !important;
-  		      text-align: center !important;
-   		     padding: 5px 0 !important;
-  		  }
-
- 		   /* 5. FIX: Ensure your page's Hero content section doesn't slide under the navbar */
- 		   header.hero {
- 		       margin-top: 20px !important; /* Adds a safety margin below the nav bar */
- 		       padding-top: 10px !important;
- 		   }
-		}
-    
-        /* Footer Social Icons */
-        .footer-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
-        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); color: var(--text-muted); transition: all 0.3s ease; }
-        .footer-social a:hover { opacity: 1; border-color: var(--text-dark); color: var(--text-dark); }
-        .footer-social svg { width: 18px; height: 18px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect | Awakening Aphrodite</title>
+  <meta name="description" content="Join the Awakening Aphrodite newsletter, follow on Substack, Instagram, and LinkedIn, reach the team by email, or submit the collaborator questionnaire.">
+  <meta name="theme-color" content="#503544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="images/logo.png">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/logo.png" alt="Awakening Aphrodite emblem" width="120" height="120">
+    <span>Awakening Aphrodite<small>HEALING · BELONGING · ALIVENESS</small></span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="site-nav" aria-label="Main navigation">
+      <a href="about.html">Vision</a>
+      <a href="kauai.html">Kauaʻi pilot</a>
+      <a href="eros.html">Embodiment &amp; consent</a>
+      <a href="chakras.html">The chakras</a>
+      <a href="offerings.html">Care &amp; offerings</a>
+      <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita</a>
+      <a href="co-create.html">Co-create</a>
+      <a class="aa-nav-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div>
+    <p class="eyebrow">Stay close to the unfolding</p>
+    <h1>A conversation<br>starts <em>here.</em></h1>
+  </div>
+  <div>
+    <p>Receive writing, project developments, and invitations as Awakening Aphrodite takes shape.</p>
+  </div>
+</section>
 
-    <nav class="fade-in">
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/logo.png" alt="Awakening Aphrodite Logo">
-            </a>
-        </div>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-   			<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-    		<span class="hamburger-bar"></span>
-		</button>
-        <div class="nav-content">
-            <a href="index.html" class="brand-title">Awakening Aphrodite</a>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-                <a href="chakras.html">Chakras</a>
-                <a href="sanctuaries.html">Sanctuaries</a>
-                <a href="offerings.html">Offerings</a>
-                <a href="institute.html">Institute</a>
-                <a href="Team.html">Team</a>
-                <a href="co-create.html">Co-Create</a>
-                <a href="technology.html">Tech & AI</a>
-                <a href="connect.html">Connect</a>
-            </div>
-        </div>
-    </nav>
-
-    <header class="hero fade-in">
-        <h1>Connect</h1>
-        <p class="hero-subheadline">We welcome thoughtful connection, collaboration, questions, and shared resonance as the movement continues to emerge.</p>
-    </header>
-
-    <div class="section-wrapper base-bg fade-in">
-        <section class="text-block">
-            <span class="section-tag">Co-Creation</span>
-            <h2>Collaborate</h2>
-            <p>If you feel a distinct resonance to build, bring forth your medicine, or coordinate pathways with us, we invite you to fill out our collaborator questionnaire.</p>
-            
-            <a href="collaborate.html" class="btn">GO TO COLLABORATOR QUESTIONNAIRE</a>
-        </section>
+<section class="closing" id="newsletter">
+  <p class="eyebrow">Letters from the field</p>
+  <h2>Stay connected.</h2>
+  <p>Join our newsletter for future updates, writings, sanctuary developments, and announcements. Signup opens with our newsletter provider to complete your subscription.</p>
+  <form class="newsletter" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" data-newsletter="mailchimp" data-status-target="connect-newsletter-status">
+    <label class="skip" for="connect-email">Email address</label>
+    <input id="connect-email" type="email" name="EMAIL" autocomplete="email" required placeholder="Your email address" aria-label="Email address">
+    <div class="visually-hidden" aria-hidden="true">
+      <input type="text" name="b_bcb0db18fb72cebd04235598b_ee0f5e13e1" tabindex="-1" value="">
     </div>
+    <button class="button" type="submit">Join the newsletter</button>
+  </form>
+  <p class="form-status" id="connect-newsletter-status" role="status" hidden><strong>Thank you for subscribing!</strong> Please confirm your email in the Mailchimp tab.</p>
+  <a class="button light" href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+</section>
 
-    <div class="section-wrapper alt-bg fade-in">
-        <section class="text-block">
-            <span class="section-tag">Newsletter</span>
-            <h2>Stay Connected</h2>
-            <p>Receive future updates, writings, sanctuary developments, educational offerings, and announcements as Awakening Aphrodite continues to evolve.</p>
-            
-			<form class="newsletter-form" action="https://awakeningaphrodite.us20.list-manage.com/subscribe/post?u=bcb0db18fb72cebd04235598b&amp;id=ee0f5e13e1&amp;f_id=001d7df1f0" method="POST" target="_blank" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form">
- 			   <div class="form-group">
- 			       <label for="mce-FNAME">First Name</label>
- 			       <input type="text" id="mce-FNAME" name="FNAME" placeholder="Optional">
-			    </div>
- 			   <div class="form-group">
-  			      <label for="mce-EMAIL">Email Address</label>
-  			      <input type="email" id="mce-EMAIL" name="EMAIL" required>
-  			  </div>
-    
- 			   <div style="position: absolute; left: -5000px;" aria-hidden="true">
- 			       <input type="text" name="b_your_id_here" tabindex="-1" value="">
-			    </div>
-    
- 			   <button type="submit" class="btn" name="subscribe" style="margin-top: 1rem;">Join the Newsletter</button>
-			    <div id="newsletter-success" style="display: none; padding: 15px; text-align: center; border-radius: 5px; margin-top: 15px;">
-  					<strong>Thank you for subscribing!</strong>
-				</div>
-			</form>
+<section class="section">
+  <div class="text">
+    <p class="eyebrow">Reach the team</p>
+    <h2>Tell us what is calling you.</h2>
+    <p>For general inquiries, operational notes, or introductions, email us directly at <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a>.</p>
+    <p>To formally propose working together or share your gifts and availability, please use our collaborator questionnaire so your response reaches the full team.</p>
+    <a class="button" href="collaborate.html">Collaborator questionnaire</a>
+  </div>
+</section>
 
-            <div style="margin-top: 4rem; padding-top: 3.5rem; border-top: 1px solid #ccc; max-width: 550px; margin-left: auto; margin-right: auto;">
-                <span class="section-tag">Network</span>
-                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-family: var(--font-serif); font-weight: 400;">Prefer Substack?</h3>
-                <p style="font-size: 1.1rem; margin-bottom: 1.5rem; font-weight: 300;">If you prefer long-form reading, follow us directly on the Substack network.</p>
-                <a href="https://drallisonmulcahy.substack.com" target="_blank" class="email-link" style="margin-top: 0; font-size: 1.2rem;">Follow us on Substack &rarr;</a>
-            </div>
-        </section>
+<section class="section blush-band">
+  <div class="text">
+    <p class="eyebrow">Follow along</p>
+    <h2>The movement, in conversation.</h2>
+    <p>Follow ongoing writings, reflections, and updates across our community channels.</p>
+    <div class="actions">
+      <a class="button light" href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+      <a class="button light" href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="button light" href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
-
-    <div class="section-wrapper base-bg fade-in">
-        <section class="text-block">
-            <span class="section-tag">General Inquiries</span>
-            <h2>Reach Out</h2>
-            <p>Have general inquiries, suggestions, or quick operational notes for our team?</p>
-            <p>Send us a direct email and we will loop back into alignment as soon as possible.</p>
-
-            <div style="margin-top: 1.5rem;">
-                <a href="mailto:info@awakeningaphrodite.org" class="email-link">info@awakeningaphrodite.org</a>
-            </div>
-
-            <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 3rem; max-width: 550px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-                <strong>Note:</strong> To formally propose working together, please utilize the <strong>Collaborator Questionnaire</strong> above so your data maps directly to our team.
-            </p>
-        </section>
+  </div>
+</section>
+</main>
+<section class="aa-support" id="support">
+  <div class="aa-support-inner">
+    <div>
+      <h2>Help this vision<br>take root.</h2>
+      <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. Donations are made through our Omprakash project page.</p>
+      <p>Your support can help develop the community vision, access to care, and the proposed model for sponsored threshold stays.</p>
+      <a class="aa-donate" href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener noreferrer">Donate through Omprakash</a>
     </div>
-
-    <div class="section-wrapper alt-bg fade-in">
-        <section class="text-block">
-            <span class="section-tag">Supporting the Vision</span>
-            <h2>Support Our Work</h2>
-            <p>Awakening Aphrodite is a fiscally sponsored 501(c)(3) nonprofit through Omprakash. Your support helps sustain the vision of embodied, community-centered healing.</p>
-            <a href="https://www.omprakash.org/global/awakening-aphrodite" target="_blank" rel="noopener" class="btn">Donate via Omprakash</a>
-        </section>
+    <div>
+      <h2>Stay connected.</h2>
+      <p>Receive writings, community updates, and invitations as Awakening Aphrodite and the Kauaʻi vision unfold.</p>
+      <p><a href="#newsletter" style="text-decoration: underline; text-underline-offset: 4px;">Go to newsletter signup ↑</a></p>
+      <div class="aa-links">
+        <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+        <a href="https://anahita.health" target="_blank" rel="noopener noreferrer">Anahita · Allison’s clinical practice</a>
+      </div>
     </div>
-
-    <div class="section-wrapper base-bg">
-        <section class="text-block">
-            <span class="section-tag">Response Time</span>
-            <h2>A Relational Approach</h2>
-            <p>Awakening Aphrodite is currently in an early developmental phase.</p>
-            <p>Responses may take time as the movement is being built thoughtfully and collaboratively.</p>
-            <p>We appreciate your patience and presence.</p>
-        </section>
-    </div>
-
-    <div class="section-wrapper dark-bg">
-        <section class="text-block" style="padding: 2rem 0;">
-            <p style="font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; max-width: 850px; margin: 0 auto; line-height: 1.5;">
-                "If something inside you feels curious, moved, inspired, softened, or quietly awakened here — thank you for being part of the unfolding."
-            </p>
-        </section>
-    </div>
-
-    <footer>
-                <div class="footer-social">
-            <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener" aria-label="Substack">
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-        </div>
-<div class="footer-nav">
-            <a href="about.html">About</a>
-            <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
-            <a href="chakras.html">Chakras</a>
-            <a href="sanctuaries.html">Sanctuaries</a>
-            <a href="offerings.html">Offerings</a>
-            <a href="institute.html">Institute</a>
-            <a href="Team.html">Team</a>
-            <a href="co-create.html">Co-Create</a>
-            <a href="technology.html">Tech & AI</a>
-            <a href="connect.html">Connect</a>
-        </div>
-        <p>Awakening Aphrodite. Exploring embodied healing, nervous system restoration, and community-centered transformation.</p>
-        <p>&copy; 2026 Awakening Aphrodite. All Rights Reserved.</p>
-    </footer>
-
-<script>
-  // Find the form and success message
-  const newsletterForm = document.getElementById('mc-embedded-subscribe-form');
-  const newsletterSuccess = document.getElementById('newsletter-success');
-
-  // Make sure the form exists on the page before running the script
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', function() {
-      // Hide the form
-   //   newsletterForm.style.display = 'none';
-      
-      // Show the on-page success message
-      newsletterSuccess.style.display = 'block';
-    });
-  }
-</script>
-	<script>
-		  const menuBtn = document.querySelector('.menu-toggle');
-		  const navContentBox = document.querySelector('.nav-content');
-
-		  if (menuBtn && navContentBox) {
-		    menuBtn.addEventListener('click', () => {
- 		     // Toggle the slide-down navigation view active
- 		     navContentBox.classList.toggle('active');
- 		   });
- 		 }
-	</script>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/dr.allisonmulcahy" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/awakening-aphrodite" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://drallisonmulcahy.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">Our vision</a>
+    <a href="kauai.html">Kauaʻi pilot</a>
+    <a href="sanctuaries.html">Sanctuaries</a>
+    <a href="offerings.html">Care &amp; offerings</a>
+    <a href="sacred-neurophysiology.html">Sacred Neurophysiology</a>
+    <a href="chakras.html">The chakras</a>
+    <a href="eros.html">Embodiment &amp; consent</a>
+    <a href="institute.html">Institute</a>
+    <a href="technology.html">Technology &amp; AI</a>
+    <a href="team.html">Our people</a>
+    <a href="kit.html">Equipment fund</a>
+    <a href="co-create.html">Co-create</a>
+    <a href="connect.html">Connect</a>
+  </div>
+  <p>Awakening Aphrodite is a nonprofit initiative fiscally sponsored by Omprakash, a 501(c)(3) nonprofit organization. The Kauaʻi sanctuary and Institute are in development. Concept imagery depicts an imagined future.</p>
+  <p>© 2026 Awakening Aphrodite · <a href="mailto:info@awakeningaphrodite.org">info@awakeningaphrodite.org</a></p>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>
